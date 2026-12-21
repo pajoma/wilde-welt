@@ -23,4 +23,4 @@ Die drei Bilder in `apps/web/public` wurden für Wilde Welt mit OpenAI ImageGen 
 
 Die freigestellten Porträts `nora.webp` und `max.webp` wurden mit OpenAI ImageGen nach dem Figurenblatt für das Projekt erzeugt. Die Projektlizenz gilt im Umfang der verfügbaren Rechte. Beide Figuren sind fiktiv.
 
-Für die zweite Fassung von Max diente das [Porträt bei Ocean Insights](https://ocean-insights.org/ueber-mich.html) als visuelle Referenz. Das Originalfoto ist nicht im Projekt enthalten. Die Spielfigur und ihre Aussagen sind erfunden.
+Die aktuelle Fassung von Max ist ein eigenständiger Entwurf ohne fotografische Personenvorlage. Die gelbe Jacke und die Kopfhörer machen ihn auf dem Schiff erkennbar.
