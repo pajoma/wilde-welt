@@ -47,3 +47,5 @@ Kopien würden denselben Moment zweimal ins Buch bringen. Eine fehlende Aufnahme
 ## Die fehlende Uhrzeit
 
 Die Hörprobe verrät den Rhythmus, aber keine Uhrzeit. Das Kind fragt Max, welches Kamerabild dazu gehört. Auf der Boje liegen die vollständigen Aufnahmen mit Uhrzeiten. Erst am Bordcomputer kann das Team sie mit den Bildern vergleichen. Das Kind erlebt vor der ersten Rechnung, warum jede Aufnahme wichtig ist und warum auch die Bilder Platz brauchen. Die Erklärung lässt sich vor der ersten Eingabe erneut öffnen.
+
+Jede der drei Rechenfragen bekommt ein rein illustratives Bild. Beide Zahlenfolgen verwenden dieselben Motive. Sobald das Kind Hilfe anfordert oder eine Antwort gibt, macht das Bild Platz für die Rückmeldung.

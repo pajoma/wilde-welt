@@ -26,3 +26,5 @@ Die freigestellten Porträts `nora.webp` und `max.webp` wurden mit OpenAI ImageG
 Die aktuelle Fassung von Max ist ein eigenständiger Entwurf ohne fotografische Personenvorlage. Die gelbe Jacke und die Kopfhörer machen ihn auf dem Schiff erkennbar.
 
 Die Figuren sind wie die Kulissen in Gouache gemalt. Sichtbare Pinselstriche, warme Lichtflächen und kühle Schatten verbinden Max mit dem Deck und Nora mit der Station. Die bisherigen synthetischen Figuren dienten bei der Neugestaltung mit ImageGen als Vorlage.
+
+Der Bildbogen `aufgaben.webp` enthält drei gemalte Szenen aus einer gemeinsamen ImageGen-Erzeugung mit dem Schiffsdeck als Stilvorlage. Die Projektlizenz gilt im Umfang der verfügbaren Rechte. Oben funkt die Boje zum Bordcomputer, in der Mitte zeigt der Bildschirm eine kopierte Tonspur, unten wartet die Eiskamera. Die Motive zeigen weder die gesuchte Tierart noch die Lösungsmenge.

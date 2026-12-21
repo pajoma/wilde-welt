@@ -49,3 +49,7 @@ Zuerst den Zweck jeder Rechnung und die Folgen beider Fehlerrichtungen prüfen. 
 ### Einstieg über die Hörprobe
 
 Die fehlende Uhrzeit als Ausgangsfrage einführen, den Weg von der Boje zum Bordcomputer zeigen und erst danach den Speicher aufteilen. Den Zwischenschritt offline neu laden und beide Zahlenfolgen prüfen.
+
+### Aufgabenbilder
+
+Einen gemeinsamen Bildbogen verwenden, je Rechenschritt einen Ausschnitt anzeigen und auf beiden Bildschirmgrößen offline prüfen.

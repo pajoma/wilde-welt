@@ -8,6 +8,16 @@ for (const width of [390, 1024]) {
       page
         .getByRole('button', { name, exact: typeof name === 'string' })
         .click()
+    async function checkArt(position) {
+      const art = page.locator('.task-art')
+      await expect(art).toHaveCSS('object-position', '50% ' + position + '%')
+      await expect
+        .poll(() => art.evaluate((img) => img.naturalWidth))
+        .toBeGreaterThan(0)
+      await page.screenshot({
+        path: testInfo.outputPath('art-' + position + '.png'),
+      })
+    }
     async function keep(n) {
       const slider = page.getByRole('slider', { name: 'Originale behalten' })
       await slider.press('Home')
@@ -64,10 +74,11 @@ for (const width of [390, 1024]) {
     await expect(page.locator('.transfer')).toHaveCount(0)
     await expect(page.locator('.speaker img')).toHaveAttribute('alt', 'Max')
     await expect(page.locator('.grid')).toHaveCount(0)
-    await page.screenshot({ path: testInfo.outputPath('task.png') })
+    await checkArt(0)
     if (width === 390) {
       await click('6')
       await text('Die letzte Abendaufnahme bleibt auf der Boje')
+      await expect(page.locator('.task-art')).toHaveCount(0)
       await text('An Bord · 6')
       await text('Auf der Boje · 1')
       await page.screenshot({ path: testInfo.outputPath('transfer.png') })
@@ -84,6 +95,7 @@ for (const width of [390, 1024]) {
     await text('Klopfen suchen')
     await click(/Weiter/)
     await expect(page.locator('.grid')).toHaveCount(0)
+    await checkArt(50)
     if (width === 390) {
       await keep(6)
       await text('Kopien weg')
@@ -93,6 +105,7 @@ for (const width of [390, 1024]) {
     await resume('5 verschiedene')
     await click(/Weiter/)
     await expect(page.locator('.grid')).toHaveCount(0)
+    await checkArt(100)
     if (width === 390) {
       await click('1')
       await text('schon Bilder')
