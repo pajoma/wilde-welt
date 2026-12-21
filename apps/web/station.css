@@ -543,35 +543,103 @@ main.stage {
     margin: 0;
     font-size: clamp(23px, 3vw, 34px);
   }
-  .expedition .speaker {
-    width: min(35vw, 41svh);
+  .expedition {
+    padding-inline: 2.5vw;
+    padding-bottom: max(4dvh, env(safe-area-inset-bottom));
   }
   .expedition main.stage {
-    width: min(58vw, 610px);
-    margin-right: 0;
-    align-self: flex-end;
+    width: 100%;
+    max-width: none;
+    display: grid;
+    grid-template-columns: 1fr minmax(338px, 37vw);
+    gap: 2vw;
+    align-items: center;
+    padding-left: 25vw;
+    min-height: 47dvh;
+  }
+  .expedition .speaker {
+    width: min(27vw, 43dvh);
   }
   .expedition .bubble {
-    margin: 10px 0;
-    padding: 12px 20px;
-    font-size: clamp(17px, 1.8vw, 20px);
+    margin: 0;
+    padding: clamp(15px, 1.8vw, 26px);
+    font-size: clamp(18px, 1.9vw, 24px);
+    box-shadow: 0 6px 24px #06253655;
+  }
+  .expedition .bubble:before {
+    top: 32%;
   }
   .expedition .instrument {
-    padding: 14px;
+    padding: clamp(12px, 1.45vw, 22px);
   }
   .expedition .instrument small {
-    margin-bottom: 8px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
   }
   .expedition .grid {
     margin: 8px auto;
   }
-}
-@media (min-width: 761px) and (orientation: portrait) {
-  .expedition .speaker {
-    width: 37vw;
+  .expedition .pad {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
   }
+  .expedition .pad button {
+    min-height: clamp(54px, 7.8dvh, 76px);
+    font-size: clamp(23px, 2.4vw, 32px);
+  }
+  .expedition .pad + button {
+    margin: 14px 0 0;
+    width: 100%;
+  }
+  .expedition .dial output {
+    font-size: 44px;
+  }
+  .expedition .dial input {
+    margin: 12px 0;
+  }
+}
+@media (min-width: 761px) and (max-aspect-ratio: 6 / 5) {
   .expedition main.stage {
-    width: 58vw;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0;
+    min-height: 0;
+  }
+  .expedition .conversation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .expedition .speaker {
+    position: static;
+    width: min(30vw, 21dvh);
+    align-self: end;
+  }
+  .expedition .bubble {
+    width: 65%;
+    font-size: clamp(19px, 2.6vw, 24px);
+    margin-bottom: 14px;
+  }
+  .expedition .instrument {
+    position: relative;
+    padding: 16px 22px;
+  }
+  .expedition .pad {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .expedition .pad button {
+    min-height: clamp(54px, 6.6dvh, 78px);
+  }
+  .expedition .pad + button {
+    width: auto;
+  }
+}
+@media (min-width: 761px) and (min-aspect-ratio: 6 / 5) and (max-height: 720px) {
+  .expedition .bubble {
+    font-size: 17px;
+  }
+  .expedition .pad button {
+    min-height: 48px;
   }
 }
 @media (max-width: 760px) {

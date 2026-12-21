@@ -49,3 +49,5 @@ Kopien würden denselben Moment zweimal ins Buch bringen. Eine fehlende Aufnahme
 Die Hörprobe verrät den Rhythmus, aber keine Uhrzeit. Das Kind fragt Max, welches Kamerabild dazu gehört. Auf der Boje liegen die vollständigen Aufnahmen mit Uhrzeiten. Erst am Bordcomputer kann das Team sie mit den Bildern vergleichen. Das Kind erlebt vor der ersten Rechnung, warum jede Aufnahme wichtig ist und warum auch die Bilder Platz brauchen. Die Erklärung lässt sich vor der ersten Eingabe erneut öffnen.
 
 Jede der drei Rechenfragen hat eine eigene bildschirmfüllende Kulisse. Beide Zahlenfolgen verwenden dieselben Motive. Der Hintergrund bleibt bis zum nächsten Auftrag bestehen, auch bei Hilfen und Rückmeldungen. Auf dem Tablet bleiben die Eingaben im Hoch- und Querformat ohne Scrollen erreichbar.
+
+Die Sprechblase bleibt nahe an der Figur. Auch bei einer falschen Antwort oder geöffneter Hilfe müssen auf dem Tablet alle Tasten erreichbar bleiben, ohne dass sich Sprechblase und Eingabe überdecken.

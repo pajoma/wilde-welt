@@ -28,3 +28,5 @@ Die aktuelle Fassung von Max ist ein eigenständiger Entwurf ohne fotografische 
 Die Figuren sind wie die Kulissen in Gouache gemalt. Sichtbare Pinselstriche, warme Lichtflächen und kühle Schatten verbinden Max mit dem Deck und Nora mit der Station. Die bisherigen synthetischen Figuren dienten bei der Neugestaltung mit ImageGen als Vorlage.
 
 Die Kulissen `buoy.webp`, `studio.webp` und `camera.webp` wurden mit ImageGen nach dem gemalten Schiffsdeck erstellt. Die Projektlizenz gilt im Umfang der verfügbaren Rechte. Jede Aufgabe füllt den Bildschirm. Die Motive im oberen Bilddrittel bleiben zwischen den Bedienelementen sichtbar.
+
+Im Tablet-Querformat stehen Figur, Frage und Gerät nebeneinander. Im Hochformat teilen sich Figur und Frage eine Zeile über dem breiten Gerät. Der obere Teil bleibt für die jeweilige Kulisse frei.

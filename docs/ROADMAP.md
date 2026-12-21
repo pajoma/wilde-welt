@@ -53,3 +53,7 @@ Die fehlende Uhrzeit als Ausgangsfrage einführen, den Weg von der Boje zum Bord
 ### Aufgabenbilder
 
 Den Bildbogen durch drei eigene Hintergründe ersetzen. Auf dem Tablet in beiden Ausrichtungen mit und ohne Hilfe offline prüfen.
+
+### Platz auf dem Tablet
+
+Aufgabe im Querformat in drei Bereiche aufteilen, im Hochformat die Tastatur über die Breite ziehen und beide Ausrichtungen mit langen Rückmeldungen prüfen.

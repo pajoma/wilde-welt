@@ -15,10 +15,18 @@ for (const [width, height] of [
         .getByRole('button', { name, exact: typeof name === 'string' })
         .click()
     async function fits() {
-      if (width >= 768)
-        expect(
-          await page.evaluate(() => document.documentElement.scrollHeight),
-        ).toBeLessThanOrEqual(height)
+      if (width < 768) return
+      const bubble = await page.locator('.bubble').boundingBox()
+      const device = await page.locator('.instrument').boundingBox()
+      if (width > height) {
+        expect(bubble.x + bubble.width).toBeLessThanOrEqual(device.x)
+      } else {
+        expect(bubble.y + bubble.height).toBeLessThanOrEqual(device.y)
+        expect(device.width).toBeGreaterThan(width * 0.9)
+      }
+      expect(
+        await page.evaluate(() => document.documentElement.scrollHeight),
+      ).toBeLessThanOrEqual(height)
     }
     async function checkArt(name) {
       const scene = page.locator('.expedition')
@@ -197,6 +205,7 @@ for (const [width, height] of [
     await click(/Speicher aufteilen/)
     await click('Hilfe')
     await expect(page.locator('.grid')).toBeVisible()
+    await fits()
     await expect(page.locator('.speaker img')).toHaveAttribute(
       'alt',
       'Dr. Nora',
