@@ -1,0 +1,29 @@
+# Umsetzungsplan
+
+Jede Änderung beginnt mit dem Spielerlebnis. Danach folgen prüfbare Spezifikation, Arbeitsschritte und Implementierung.
+
+## B · Grundgerüst
+
+1. Design und R0-Abnahme dokumentieren. Datenflüsse und öffentliche Beispieldaten abgrenzen.
+2. Striktes TypeScript, pnpm, lokale Dienste und Paketgrenzen aufsetzen.
+3. Rechenvertrag zuerst testen. Alle Operanden bis zehn prüfen. Eine Beispieldatei durch die Module führen.
+4. Eine technische Startseite und API-Status bereitstellen. Typprüfung, Build und Tests ausführen. Visuelle Abstimmung vor dem spielbaren R0.
+
+## R0 · Das Geheimnis unter dem Eis
+
+1. Bildfolge aus ART_DIRECTION.md auf dem Tablet abstimmen. Lokalen Ausweis, Nora und Max ergänzen.
+2. Den Ablauf aus ARCTIC.md samt Hilfen umsetzen. Narwal, Basiskarte und Forschungsbuch abschließen.
+3. IndexedDB, installierbare PWA und optionale Textgespräche ergänzen. Alle Abnahmepfade offline und mit simuliertem Anbieter testen.
+4. Freiwilligen Spieltest durchführen und anhand der Fragen aus VISION.md priorisieren.
+
+## R1 · Arktis
+
+Station, Weltkarte, fünf Tiere, Fernglas, Ränge, Finn und dynamische Wiederholungen. Kompetenzmodell mit synthetischen Verläufen prüfen. Elternansicht, OIDC und Synchronisierung erst nach bestandenen Zugriffstests aktivieren. Offline auf Tablet spielen und am Smartphone genau einen synchronisierten Verlauf sehen.
+
+## R2 · Neue Begegnungen
+
+Zahlen bis 20, weitere Regionen, Sprachmodus, individuelles Team, Quartett, Station und PDF-Export. Gespräch abbrechen und ohne Verlust weiterspielen können.
+
+## R3 · Weltreise
+
+Zahlen bis 100, Multiplikation, Division, Maße, eigene Projekte und regionsübergreifende Forschung. Vor öffentlichem Dienst Datenschutz, Betrieb, Medienrechte und optionales Abo prüfen.

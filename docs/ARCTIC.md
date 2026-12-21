@@ -1,0 +1,22 @@
+# R0 · Das Geheimnis unter dem Eis
+
+**Ziel** Eine unbekannte Aufnahme mit der passenden Beobachtung verbinden. Die Aufnahmen sind fiktive Spieldaten. Ihre Anzahl verrät weder Art noch Anzahl der Tiere.
+
+| Zustand | Auftrag von Max | Sichtbare Folge |
+|---|---|---|
+| Ankunft | „Da ist ein Geräusch unter dem Eis. Holst du die Aufnahmen auf mein Gerät?“ | Klemmbrett öffnet sich |
+| Import | „Am Morgen gab es 4 Aufnahmen, am Abend noch 3. Wie viele Plätze brauchen wir?“ | Bei 7 passt jede Datei in ein Fach |
+| Bereinigung | „2 der 7 Dateien sind Kopien. Wie viele verschiedene Aufnahmen bleiben?“ | 5 Originale liegen bereit |
+| Abgleich | „Zu 3 der 5 Aufnahmen haben wir schon Bilder. Wie viele müssen wir noch suchen?“ | 2 offene Bildpaare werden markiert |
+| Begegnung | Zeitstempel antippen und Bild ansehen | Max identifiziert den Narwal auf dem Bild. Eine ruhige Beobachtung folgt |
+| Eintrag | „Weshalb haben wir die Kopien weggelegt?“ | Nora zeigt eine doppelte Datei. Das Kind erklärt durch Vormachen und erhält Basiskarte und offene Frage |
+
+Bei zu wenigen Plätzen bleibt eine Datei oder ein Stapel übrig. Bei zu vielen bleiben Fächer leer. Nach dem zweiten Fehlversuch muss das Kind Dateien verschieben oder einzeln zuordnen. Nach dem dritten zeigt Nora die Schritte. Eine neue Variante mit anderen Werten prüft anschließend den Transfer. Nach jeder Hilfe darf die Geschichte weitergehen, aber der Expertenstatus erfordert eine unabhängige Lösung.
+
+## Abnahme vor dem Spieltest
+
+- Ohne Netzwerk vom lokalen Profil bis zur Karte gelangen. Nach jedem Schritt neu laden und ohne doppelte Belohnung fortsetzen.
+- Bei 6 und 8 im Import die jeweilige Konsequenz zeigen. Weder Titel noch alternative Texte verraten vor dem Bild die Art.
+- Bei wiederholten Fehleingaben den Zahlenblock durch die Handlung ersetzen. Einen mit Hilfe gelösten Versuch separat erfassen.
+- Varianten erfüllen 0 ≤ Kopien ≤ Gesamtzahl ≤ 10 und 0 ≤ zugeordnete Bilder ≤ Originale. Für die Begegnung mindestens ein offenes Paar lassen.
+- Expertenfrage „Wie lang kann der Stoßzahn werden?“ mit [Artprofil des Polarinstituts](https://npolar.no/en/species/narwhal/) verknüpfen. Die Quelle allein gewährt keine Medienrechte.
