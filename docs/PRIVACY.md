@@ -7,3 +7,9 @@ R1 verbindet das Tablet einmalig mit dem Elternkonto. Kinder brauchen keine Kont
 Eltern sehen Lernverlauf, Hilfen, Interessen, nächste Schritte und passende Alltagsideen am Smartphone. Ziele gelten zeitlich begrenzt. Vor PDF-Export in R2 wählen Eltern Zeitraum, Kompetenzen, anonymisierte Aufgabenbeispiele und beobachtete Strategien. Vorschau ohne Noten oder Diagnosen. Keine automatische Übermittlung an Schulen.
 
 Gesprächsgedächtnis nur nach Aktivierung, strukturiert, einsehbar und löschbar. Keine Rohgespräche, Namen, Unterschriften oder Audiodaten in Logs. Vor externem Betrieb Anbieter, Löschfristen, Widerruf, Sicherungen und Datenflüsse prüfen. Sprachmodus mit sichtbarer Aufnahme und sofortigem Stopp. Bei ausgeschalteter KI dürfen keine Anfragen an Modellanbieter erfolgen.
+
+## Lokaler Entwicklungschat
+
+Nur Erwachsene nutzen den Modus mit synthetischen Testdaten. Die lokale Vorschau bindet an die Loopback-Adresse. Der Schlüssel bleibt getrennt vom Verlauf. Eine Nachricht sendet Text, ausgewählte Zustandswerte ohne Spitznamen, die letzten Gesprächsbeiträge und freigegebene UI-Quelldateien über die angemeldete Codex CLI an den Modelldienst. Eine optionale Szenenaufnahme kann sichtbare Namen enthalten. Vor dem Senden prüfen. Bilder werden nicht im Projektverlauf abgelegt.
+
+Die CLI erzeugt nur Vorschläge. Der lokale Server prüft den Zweig m1, die Dateiliste und den Ausgangsstand. Erst nach manueller Prüfung übernimmt er Ersetzungen. Weder der Chat noch seine Schnittstelle gehören zum Produktionsbuild.

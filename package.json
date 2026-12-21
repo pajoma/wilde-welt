@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vite apps/web",
+    "dev:feedback": "node apps/feedback/start.ts",
     "api": "node apps/api/index.ts",
     "build": "vite build apps/web && node apps/web/offline.mjs",
     "typecheck": "tsc --noEmit",
@@ -22,12 +23,13 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.2.0",
+    "@playwright/test": "^1.55.0",
     "@types/node": "^22.15.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "html-to-image": "1.11.13",
     "typescript": "~5.9.3",
-    "vite": "^8.0.0",
-    "@biomejs/biome": "^2.2.0",
-    "@playwright/test": "^1.55.0"
+    "vite": "^8.0.0"
   }
 }

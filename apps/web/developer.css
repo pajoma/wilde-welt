@@ -1,0 +1,130 @@
+.dev-feedback {
+  position: fixed;
+  z-index: 20;
+  right: 12px;
+  top: 82px;
+  font: 15px / 1.45 system-ui;
+  color: #143d4d;
+}
+.dev-feedback button {
+  font-size: 14px;
+  min-height: 44px;
+  background: white;
+  box-shadow: none;
+  padding: 6px 12px;
+}
+.dev-feedback .dev-launch,
+.dev-feedback .dev-send {
+  background: #0d5666;
+  color: white;
+  border: 2px solid #fff;
+}
+.dev-feedback section {
+  position: fixed;
+  inset: 0 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: #f8f6ed;
+  width: min(410px, 100%);
+  box-shadow: -10px 0 50px #082a3966;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.dev-feedback form,
+.dev-log,
+.dev-feedback [role] {
+  padding: 14px;
+}
+.dev-feedback form {
+  background: white;
+}
+.dev-feedback h2 {
+  font-size: 26px;
+}
+.dev-top,
+.dev-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+}
+.dev-top {
+  padding: 10px 14px;
+  background: #123e50;
+  color: white;
+}
+.dev-top strong {
+  margin-right: auto;
+  font-size: 18px;
+}
+.dev-top button {
+  background: #22566b;
+}
+.dev-context {
+  padding: 8px 14px;
+  background: #d9ebee;
+  font-weight: bold;
+}
+.dev-log {
+  overflow: auto;
+  flex: 1;
+  min-height: 140px;
+  overflow-wrap: anywhere;
+}
+.dev-feedback article {
+  padding: 14px 0;
+  border-bottom: 1px solid #b2c5c6;
+}
+.dev-feedback p,
+.dev-feedback pre {
+  white-space: pre-wrap;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.dev-feedback pre {
+  padding: 8px;
+  font-size: 13px;
+}
+.dev-feedback .old,
+.dev-feedback [role="alert"] {
+  background: #ffe0dc;
+  color: #802910;
+}
+.dev-feedback .new {
+  background: #c9eedf;
+}
+.dev-feedback img {
+  max-height: 18dvh;
+  object-fit: contain;
+}
+.dev-feedback textarea {
+  resize: vertical;
+  min-height: 80px;
+  width: 100%;
+  font: inherit;
+  padding: 10px;
+  border-radius: 12px;
+}
+.dev-feedback .dev-send {
+  flex: 1;
+  background: #096554;
+}
+.dev-feedback button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.dev-review {
+  padding: 15px 0;
+}
+.dev-feedback input {
+  margin-bottom: 12px;
+}
+@media (max-width: 760px) {
+  .dev-feedback {
+    top: 68px;
+  }
+  .dev-feedback .dev-launch {
+    padding: 4px 8px;
+    min-height: 36px;
+  }
+}

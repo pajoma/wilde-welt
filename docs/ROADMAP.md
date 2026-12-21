@@ -61,3 +61,7 @@ Aufgabe im Querformat in drei Bereiche aufteilen, im Hochformat die Tastatur üb
 ### Hauptaktion
 
 Den nächsten Schritt je Szene kennzeichnen und die Tastengröße beim Start, am Mikrofon, beim Sichern und beim Weitergehen im Browser prüfen.
+
+### Lokales Feedback für m1
+
+Die Vorschau mit Schlüssel aktivieren, den Kontext auf Spieldaten ohne Namen begrenzen, Codex-Vorschläge vor dem Anwenden anzeigen und die Isolation vom Produktionsbuild prüfen.

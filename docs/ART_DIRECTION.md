@@ -32,3 +32,5 @@ Die Kulissen `buoy.webp`, `studio.webp` und `camera.webp` wurden mit ImageGen na
 Im Tablet-Querformat stehen Figur, Frage und Gerät nebeneinander. Im Hochformat teilen sich Figur und Frage eine Zeile über dem breiten Gerät. Der obere Teil bleibt für die jeweilige Kulisse frei.
 
 Die nächste Aktion bekommt eine große orange Taste mit dunkelblauer Schrift, heller Kontur und deutlicher Druckkante. Sobald das Mikrofon läuft, wandert die Hervorhebung zur nächsten Frage. Hilfe und Wiederholen bleiben zurückhaltend. Unter mehreren möglichen Antworten bleibt jede Wahl gleichwertig.
+
+Im lokalen Feedbackmodus öffnet eine Taste am Bildschirmrand eine Seitenleiste. Die Szene bleibt im Hintergrund erhalten. Eine Aufnahme der Szene erscheint zuerst als Vorschau. Änderungen sind vor dem Übernehmen als alter und neuer Text sichtbar.

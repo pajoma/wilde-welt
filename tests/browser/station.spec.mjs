@@ -75,6 +75,7 @@ for (const [width, height] of [
     })
     await context.setOffline(true)
     await resume('Geheimnis')
+    await expect(page.locator('.dev-feedback')).toHaveCount(0)
     await expect(page.locator('.speaker img')).toHaveAttribute(
       'alt',
       'Dr. Nora',

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { reply } from '../../packages/ai/index.ts'
 import { nextMode } from '../../packages/game-engine/index.ts'
@@ -8,6 +8,11 @@ import { playSound, Signal, Speech } from './crew.tsx'
 import { consequence } from './feedback.ts'
 import { type Game, initial, persist } from './save.ts'
 import './station.css'
+
+const DeveloperChat =
+  import.meta.env.DEV && import.meta.env.MODE === 'feedback'
+    ? lazy(() => import('./DeveloperChat.tsx'))
+    : null
 
 const numbers = Array.from({ length: 11 }, (_, i) => i)
 const symbols = ['★', '⚓', '☀', '❄']
@@ -711,6 +716,11 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
           </button>
         )}
       </dialog>
+      {DeveloperChat && (
+        <Suspense fallback={null}>
+          <DeveloperChat game={g} task={task} dial={dial} />
+        </Suspense>
+      )}
     </div>
   )
 }
