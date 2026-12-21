@@ -31,7 +31,7 @@ function fixture(t) {
 }
 
 async function start(t, root, ask) {
-  const server = createServer(feedbackServer(root, 'test-key', ask))
+  const server = createServer(feedbackServer(root, ask))
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
   t.after(() => server.close())
@@ -41,7 +41,6 @@ async function start(t, root, ask) {
       method: 'POST',
       headers: {
         Origin: url,
-        Authorization: 'Bearer test-key',
         'Content-Type': 'application/json',
         ...headers,
       },
@@ -51,7 +50,7 @@ async function start(t, root, ask) {
   }
 }
 
-test('feedback authenticates, limits context and waits for review', async (t) => {
+test('feedback checks the local origin, limits context and waits for review', async (t) => {
   const { root, style } = fixture(t)
   let calls = 0
   const send = await start(t, root, async (prompt, image) => {
@@ -72,8 +71,8 @@ test('feedback authenticates, limits context and waits for review', async (t) =>
     },
   }
   assert.equal(
-    (await send(message, { Authorization: 'Bearer wrong' })).status,
-    401,
+    (await send(message, { Origin: 'http://localhost:9999' })).status,
+    403,
   )
   assert.equal(
     (await send(message, { Origin: 'https://example.org' })).status,

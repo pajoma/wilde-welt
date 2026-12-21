@@ -34,3 +34,5 @@ Im Tablet-Querformat stehen Figur, Frage und Gerät nebeneinander. Im Hochformat
 Die nächste Aktion bekommt eine große orange Taste mit dunkelblauer Schrift, heller Kontur und deutlicher Druckkante. Sobald das Mikrofon läuft, wandert die Hervorhebung zur nächsten Frage. Hilfe und Wiederholen bleiben zurückhaltend. Unter mehreren möglichen Antworten bleibt jede Wahl gleichwertig.
 
 Im lokalen Feedbackmodus öffnet eine Taste am Bildschirmrand eine Seitenleiste. Die Szene bleibt im Hintergrund erhalten. Eine Aufnahme der Szene erscheint zuerst als Vorschau. Änderungen sind vor dem Übernehmen als alter und neuer Text sichtbar.
+
+Der Feedbackchat teilt sich die Breite mit dem Spiel. Die gesamte Szene weicht nach links aus. Auf schmalen Geräten wechselt die Ansicht vollständig zum Chat. Beim Schließen bleibt der Spielstand erhalten.

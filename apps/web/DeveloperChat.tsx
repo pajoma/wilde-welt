@@ -24,7 +24,7 @@ type Props = { game: Game; task: Task; dial: number }
 function screen({ game, task, dial }: Props) {
   const { scene, round, step, errors, solved, hint, listening, discovered } =
     game
-  const width = innerWidth,
+  const width = document.getElementById('root')?.clientWidth || innerWidth,
     height = innerHeight
   return {
     scene,
@@ -52,7 +52,6 @@ function screen({ game, task, dial }: Props) {
 
 export default function DeveloperChat(props: Props) {
   const [open, toggle] = useState(false)
-  const [key, setKey] = useState('')
   const [state, setState] = useState<State>()
   const [draft, write] = useState('')
   const [image, attach] = useState('')
@@ -63,11 +62,21 @@ export default function DeveloperChat(props: Props) {
   const request = useRef<AbortController | null>(null)
   useEffect(() => {
     const change = () => {
-      resize([innerWidth, innerHeight])
+      resize([
+        document.getElementById('root')?.clientWidth || innerWidth,
+        innerHeight,
+      ])
       attach('')
     }
+    const observer = new ResizeObserver(change)
+    observer.observe(document.body)
+    const game = document.getElementById('root')
+    if (game) observer.observe(game)
     window.addEventListener('resize', change)
-    return () => window.removeEventListener('resize', change)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', change)
+    }
   }, [])
   useEffect(() => {
     if (open && log.current) log.current.scrollTop = log.current.scrollHeight
@@ -82,7 +91,6 @@ export default function DeveloperChat(props: Props) {
       const response = await fetch('/__feedback', {
         method: 'POST',
         headers: {
-          Authorization: 'Bearer ' + key.trim(),
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(
@@ -94,7 +102,6 @@ export default function DeveloperChat(props: Props) {
       })
       const result = await response.json()
       if (!response.ok) {
-        if (response.status === 401) setState(undefined)
         throw Error(result.error)
       }
       setState(result)
@@ -123,6 +130,12 @@ export default function DeveloperChat(props: Props) {
       const game = document.getElementById('root')
       if (!game) throw Error()
       const jpeg = await toJpeg(game, {
+        style: {
+          position: 'static',
+          visibility: 'visible',
+          transform: 'none',
+          width: game.clientWidth + 'px',
+        },
         quality: 0.82,
         pixelRatio: Math.min(1, 1280 / innerWidth),
         filter: (node) => node.tagName !== 'DIALOG',
@@ -147,7 +160,10 @@ export default function DeveloperChat(props: Props) {
         type="button"
         aria-label="Feedback"
         title="Feedback"
-        onClick={() => toggle(true)}
+        onClick={() => {
+          toggle(true)
+          if (!loading) void send('state')
+        }}
       >
         <svg
           aria-hidden="true"
@@ -172,21 +188,6 @@ export default function DeveloperChat(props: Props) {
       <section aria-label="Codex Feedback">
         <div className="dev-top">
           <strong>Codex · m1</strong>
-          {state && (
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => {
-                setKey('')
-                setState(undefined)
-                write('')
-                attach('')
-                warn('')
-              }}
-            >
-              Sperren
-            </button>
-          )}
           <button type="button" aria-label="Feedback schließen" onClick={close}>
             ×
           </button>
@@ -197,38 +198,20 @@ export default function DeveloperChat(props: Props) {
           {size.join(' × ')}
         </div>
         {!state ? (
-          <form
-            onSubmit={(event) => {
-              event.preventDefault()
-              void send('state')
-            }}
-          >
-            <h2>Entwicklerchat</h2>
-            <p>
-              Nur für Erwachsene mit Testdaten. Codex erhält deine Nachricht,
-              den Spielzustand ohne Spitznamen und den UI-Quelltext.
-            </p>
-            <label>
-              Schlüssel aus <code>.env.feedback.key</code>
-              <input
-                type="password"
-                autoComplete="off"
-                required
-                value={key}
-                onChange={(e) => setKey(e.target.value)}
-              />
-            </label>
-            <button type="submit" className="dev-send" disabled={busy}>
-              Entsperren
+          !busy && (
+            <button type="button" onClick={() => send('state')}>
+              Erneut versuchen
             </button>
-          </form>
+          )
         ) : (
           <>
             <div className="dev-log" ref={log}>
               {!state.history.length && (
                 <p>
-                  Was möchtest du an dieser Szene ändern? Vorschläge kannst du
-                  vor dem Übernehmen prüfen.
+                  Nur für Erwachsene mit Testdaten. Codex erhält deine
+                  Nachricht, den Spielzustand ohne Spitznamen und den
+                  UI-Quelltext. Was möchtest du an dieser Szene ändern?
+                  Vorschläge kannst du vor dem Übernehmen prüfen.
                 </p>
               )}
               {state.history.map((entry) => (

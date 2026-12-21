@@ -10,6 +10,6 @@ Gesprächsgedächtnis nur nach Aktivierung, strukturiert, einsehbar und löschba
 
 ## Lokaler Entwicklungschat
 
-Nur Erwachsene nutzen den Modus mit synthetischen Testdaten. Die lokale Vorschau bindet an die Loopback-Adresse. Der Schlüssel bleibt getrennt vom Verlauf. Eine Nachricht sendet Text, ausgewählte Zustandswerte ohne Spitznamen, die letzten Gesprächsbeiträge und freigegebene UI-Quelldateien über die angemeldete Codex CLI an den Modelldienst. Eine optionale Szenenaufnahme kann sichtbare Namen enthalten. Vor dem Senden prüfen. Bilder werden nicht im Projektverlauf abgelegt.
+Nur Erwachsene nutzen den Modus mit synthetischen Testdaten. Die lokale Vorschau bindet an die Loopback-Adresse. Der lokale Zugriff benötigt keinen Schlüssel. Der Server prüft die direkte Loopback-Verbindung, Host und Ursprung einschließlich Port. Lokale Programme können ebenfalls auf den Chat zugreifen. Eine Nachricht sendet Text, ausgewählte Zustandswerte ohne Spitznamen, die letzten Gesprächsbeiträge und freigegebene UI-Quelldateien über die angemeldete Codex CLI an den Modelldienst. Eine optionale Szenenaufnahme kann sichtbare Namen enthalten. Vor dem Senden prüfen. Bilder werden nicht im Projektverlauf abgelegt.
 
 Die CLI erzeugt nur Vorschläge. Der lokale Server prüft den Zweig m1, die Dateiliste und den Ausgangsstand. Erst nach manueller Prüfung übernimmt er Ersetzungen. Weder der Chat noch seine Schnittstelle gehören zum Produktionsbuild.

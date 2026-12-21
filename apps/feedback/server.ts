@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { randomUUID, timingSafeEqual } from 'node:crypto'
+import { randomUUID } from 'node:crypto'
 import {
   existsSync,
   readFileSync,
@@ -56,7 +56,7 @@ function context(value: unknown) {
   return result
 }
 
-export function feedbackServer(root: string, secret: string, ask: Ask) {
+export function feedbackServer(root: string, ask: Ask) {
   const historyPath = join(root, '.env.feedback.json')
   let history: Entry[] = existsSync(historyPath)
     ? JSON.parse(readFileSync(historyPath, 'utf8'))
@@ -106,22 +106,19 @@ export function feedbackServer(root: string, secret: string, ask: Ask) {
       res.end(JSON.stringify(data))
     }
     const fail = (status: number, error: string) => send(status, { error })
-    const origin = 'http://127.0.0.1:' + req.socket.localPort
+    const { remoteAddress, localPort } = req.socket
+    const host = req.headers.host
     if (
       req.method !== 'POST' ||
-      req.headers.origin !== origin ||
-      'http://' + req.headers.host !== origin ||
-      req.headers['content-type'] !== 'application/json'
+      remoteAddress !== '127.0.0.1' ||
+      (host !== `127.0.0.1:${localPort}` &&
+        host !== `localhost:${localPort}`) ||
+      req.headers.origin !== `http://${host}` ||
+      req.headers['content-type'] !== 'application/json' ||
+      req.headers.forwarded ||
+      req.headers['x-forwarded-for']
     )
       return fail(403, 'Nur lokal verfügbar.')
-    const token = Buffer.from(req.headers.authorization ?? '')
-    const expected = Buffer.from('Bearer ' + secret)
-    if (
-      !secret ||
-      token.length !== expected.length ||
-      !timingSafeEqual(token, expected)
-    )
-      return fail(401, 'Schlüssel ungültig.')
     let body = ''
     try {
       req.setEncoding('utf8')
