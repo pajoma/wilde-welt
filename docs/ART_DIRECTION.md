@@ -27,4 +27,4 @@ Die aktuelle Fassung von Max ist ein eigenständiger Entwurf ohne fotografische 
 
 Die Figuren sind wie die Kulissen in Gouache gemalt. Sichtbare Pinselstriche, warme Lichtflächen und kühle Schatten verbinden Max mit dem Deck und Nora mit der Station. Die bisherigen synthetischen Figuren dienten bei der Neugestaltung mit ImageGen als Vorlage.
 
-Der Bildbogen `aufgaben.webp` enthält drei gemalte Szenen aus einer gemeinsamen ImageGen-Erzeugung mit dem Schiffsdeck als Stilvorlage. Die Projektlizenz gilt im Umfang der verfügbaren Rechte. Oben funkt die Boje zum Bordcomputer, in der Mitte zeigt der Bildschirm eine kopierte Tonspur, unten wartet die Eiskamera. Die Motive zeigen weder die gesuchte Tierart noch die Lösungsmenge.
+Die Kulissen `buoy.webp`, `studio.webp` und `camera.webp` wurden mit ImageGen nach dem gemalten Schiffsdeck erstellt. Die Projektlizenz gilt im Umfang der verfügbaren Rechte. Jede Aufgabe füllt den Bildschirm. Die Motive im oberen Bilddrittel bleiben zwischen den Bedienelementen sichtbar.

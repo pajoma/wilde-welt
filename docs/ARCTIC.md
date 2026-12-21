@@ -25,8 +25,8 @@ Bei zu wenigen Plätzen bleibt eine Datei oder ein Stapel übrig. Bei zu vielen 
 
 `pnpm e2e` öffnet den Produktionsbuild in Chromium und schaltet das Netzwerk nach dem Laden des Service Workers ab. Beide Pfade prüfen Neuladen, Buchseite, die zweite Zahlenfolge 8, 7, 3 und eine einzige Entdeckung nach zwei Durchläufen.
 
-- 1024 × 768 · Ohne Gesprächsfreigabe 7, 5 und 2 eingeben. Die drei Schritte gelingen ohne Hilfe. Beim Eintrag zuerst die falsche Uhrzeit antippen und nach dem Hinweis die Kopie wählen.
-- 390 × 844 · Textdemo aktivieren. Erst 6, dann 8 probieren. Eine Datei antippen und prüfen. Nora zeigt den Rechenweg. Danach jeweils einmal falsch antworten und korrigieren. Drei Lösungen mit Hilfe erscheinen im Elternbereich.
+- 1180 × 820 · Ohne Gesprächsfreigabe 7, 5 und 2 eingeben. Die drei Schritte gelingen ohne Hilfe. Beim Eintrag zuerst die falsche Uhrzeit antippen und nach dem Hinweis die Kopie wählen.
+- 390 × 844, 1024 × 768 und 768 × 1024 · Textdemo aktivieren. Erst 6, dann 8 probieren. Eine Datei antippen und prüfen. Nora zeigt den Rechenweg. Danach jeweils einmal falsch antworten und korrigieren. Drei Lösungen mit Hilfe erscheinen im Elternbereich.
 
 Die Uhrzeiten und Geräusche sind erfunden. Der gedrehte Stoßzahn eines männlichen Narwals kann laut [Norwegischem Polarinstitut](https://npolar.no/en/species/narwhal/) bis zu drei Meter lang werden (geprüft am 21.12.2026). Die Beobachtung im Spiel bezieht sich nur auf das Bild.
 
@@ -48,4 +48,4 @@ Kopien würden denselben Moment zweimal ins Buch bringen. Eine fehlende Aufnahme
 
 Die Hörprobe verrät den Rhythmus, aber keine Uhrzeit. Das Kind fragt Max, welches Kamerabild dazu gehört. Auf der Boje liegen die vollständigen Aufnahmen mit Uhrzeiten. Erst am Bordcomputer kann das Team sie mit den Bildern vergleichen. Das Kind erlebt vor der ersten Rechnung, warum jede Aufnahme wichtig ist und warum auch die Bilder Platz brauchen. Die Erklärung lässt sich vor der ersten Eingabe erneut öffnen.
 
-Jede der drei Rechenfragen bekommt ein rein illustratives Bild. Beide Zahlenfolgen verwenden dieselben Motive. Sobald das Kind Hilfe anfordert oder eine Antwort gibt, macht das Bild Platz für die Rückmeldung.
+Jede der drei Rechenfragen hat eine eigene bildschirmfüllende Kulisse. Beide Zahlenfolgen verwenden dieselben Motive. Der Hintergrund bleibt bis zum nächsten Auftrag bestehen, auch bei Hilfen und Rückmeldungen. Auf dem Tablet bleiben die Eingaben im Hoch- und Querformat ohne Scrollen erreichbar.

@@ -1,22 +1,40 @@
 import { expect, test } from '@playwright/test'
 
-for (const width of [390, 1024]) {
+for (const [width, height] of [
+  [390, 844],
+  [1024, 768],
+  [768, 1024],
+  [1180, 820],
+]) {
   test('offline expedition ' + width, async ({ page, context }, testInfo) => {
-    await page.setViewportSize({ width, height: width === 390 ? 844 : 768 })
+    await page.setViewportSize({ width, height })
+    const withHints = width === 390 || width === 1024 || width === 768
     await page.goto('/')
     const click = (name) =>
       page
         .getByRole('button', { name, exact: typeof name === 'string' })
         .click()
-    async function checkArt(position) {
-      const art = page.locator('.task-art')
-      await expect(art).toHaveCSS('object-position', '50% ' + position + '%')
-      await expect
-        .poll(() => art.evaluate((img) => img.naturalWidth))
-        .toBeGreaterThan(0)
-      await page.screenshot({
-        path: testInfo.outputPath('art-' + position + '.png'),
-      })
+    async function fits() {
+      if (width >= 768)
+        expect(
+          await page.evaluate(() => document.documentElement.scrollHeight),
+        ).toBeLessThanOrEqual(height)
+    }
+    async function checkArt(name) {
+      const scene = page.locator('.expedition')
+      await expect(scene).toHaveCSS(
+        'background-image',
+        new RegExp(name + '[.]webp'),
+      )
+      await expect(scene).toHaveCSS('background-size', 'cover')
+      await expect(page.locator('.task-art')).toHaveCount(0)
+      await page.evaluate(async (name) => {
+        const img = new Image()
+        img.src = '/' + name + '.webp'
+        await img.decode()
+      }, name)
+      await fits()
+      await page.screenshot({ path: testInfo.outputPath(name + '.png') })
     }
     async function keep(n) {
       const slider = page.getByRole('slider', { name: 'Originale behalten' })
@@ -48,14 +66,14 @@ for (const width of [390, 1024]) {
     await page.screenshot({ path: testInfo.outputPath('station.png') })
     await click(/Expedition starten/)
     await resume('Ausweis')
-    if (width === 390) {
+    if (withHints) {
       await click('Einstellungen')
       await page.getByRole('checkbox').check()
       await click('Schließen')
     }
     await click(/An Bord/)
     await resume('Ahoi')
-    if (width === 390) {
+    if (withHints) {
       await click(/KI-Demo/)
       await text('Unterwassermikrofon')
     } else await expect(page.getByText(/KI-Demo/)).toHaveCount(0)
@@ -74,29 +92,32 @@ for (const width of [390, 1024]) {
     await expect(page.locator('.transfer')).toHaveCount(0)
     await expect(page.locator('.speaker img')).toHaveAttribute('alt', 'Max')
     await expect(page.locator('.grid')).toHaveCount(0)
-    await checkArt(0)
-    if (width === 390) {
+    await checkArt('buoy')
+    if (withHints) {
       await click('6')
       await text('Die letzte Abendaufnahme bleibt auf der Boje')
       await expect(page.locator('.task-art')).toHaveCount(0)
       await text('An Bord · 6')
       await text('Auf der Boje · 1')
+      await fits()
       await page.screenshot({ path: testInfo.outputPath('transfer.png') })
       await expect(page.locator('.grid')).toHaveCount(0)
       await click('8')
       await resume('Ein Platz bleibt leer')
       await text('für ein Kamerabild')
+      await fits()
       await click('Datei 1')
       await click(/Auswahl prüfen/)
       await resume('4 + 3 = 7')
+      await fits()
       await click(/Mit Nora/)
     } else await click('7')
     await resume('Alle 7')
     await text('Klopfen suchen')
     await click(/Weiter/)
     await expect(page.locator('.grid')).toHaveCount(0)
-    await checkArt(50)
-    if (width === 390) {
+    await checkArt('studio')
+    if (withHints) {
       await keep(6)
       await text('Kopien weg')
       await text('doppelt ins Buch')
@@ -105,8 +126,8 @@ for (const width of [390, 1024]) {
     await resume('5 verschiedene')
     await click(/Weiter/)
     await expect(page.locator('.grid')).toHaveCount(0)
-    await checkArt(100)
-    if (width === 390) {
+    await checkArt('camera')
+    if (withHints) {
       await click('1')
       await text('schon Bilder')
       await text('ohne Bild')
@@ -130,7 +151,7 @@ for (const width of [390, 1024]) {
     await click('Einstellungen')
     await expect(page.locator('dialog')).toContainText('1 Entdeckung')
     await expect(page.locator('dialog')).toContainText(
-      'Versuche mit Hilfe · ' + (width === 390 ? 3 : 0),
+      'Versuche mit Hilfe · ' + (withHints ? 3 : 0),
     )
     await click('Schließen')
     await click(/Neue Aufnahmen/)
@@ -143,13 +164,13 @@ for (const width of [390, 1024]) {
     for (const n of ['8', '7', '3']) {
       await expect(page.locator('.grid')).toHaveCount(0)
       if (n === '7') {
-        if (width === 390) {
+        if (withHints) {
           await keep(6)
           await text('Original fehlen')
         }
         await keep(7)
       } else {
-        if (n === '3' && width === 390) {
+        if (n === '3' && withHints) {
           await click('4')
           await text('zweimal an')
         }

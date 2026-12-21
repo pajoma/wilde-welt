@@ -52,4 +52,4 @@ Die fehlende Uhrzeit als Ausgangsfrage einführen, den Weg von der Boje zum Bord
 
 ### Aufgabenbilder
 
-Einen gemeinsamen Bildbogen verwenden, je Rechenschritt einen Ausschnitt anzeigen und auf beiden Bildschirmgrößen offline prüfen.
+Den Bildbogen durch drei eigene Hintergründe ersetzen. Auf dem Tablet in beiden Ausrichtungen mit und ohne Hilfe offline prüfen.

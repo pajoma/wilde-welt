@@ -115,7 +115,15 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
   const showGrid = hint || model || guided || solved
   const limit = step ? left : total
   return (
-    <div className={home ? 'station' : 'deck'}>
+    <div
+      className={
+        home
+          ? 'station'
+          : scene === 'task'
+            ? 'deck expedition task-' + step
+            : 'deck'
+      }
+    >
       <header>
         <span className="brand">
           <b>✥</b> Wilde Welt
@@ -290,20 +298,6 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
             <h1>
               {['Platz schaffen', 'Kopien aussortieren', 'Bilder suchen'][step]}
             </h1>
-            {!solved && !hint && !errors && (
-              <img
-                className="task-art"
-                src="/aufgaben.webp"
-                alt=""
-                style={{
-                  objectPosition: [
-                    'center top',
-                    'center center',
-                    'center bottom',
-                  ][step],
-                }}
-              />
-            )}
             <Speech nora={Boolean(!solved && (hint || missed || guided))}>
               {!solved && (
                 <p>{missed || hint ? reminders[step] : questions[step]}</p>
