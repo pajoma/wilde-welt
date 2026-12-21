@@ -139,6 +139,11 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
               ◖))
             </button>
           )}
+          {DeveloperChat && (
+            <Suspense fallback={null}>
+              <DeveloperChat game={g} task={task} dial={dial} />
+            </Suspense>
+          )}
           <button
             type="button"
             onClick={() => dialog.current?.showModal()}
@@ -716,11 +721,6 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
           </button>
         )}
       </dialog>
-      {DeveloperChat && (
-        <Suspense fallback={null}>
-          <DeveloperChat game={g} task={task} dial={dial} />
-        </Suspense>
-      )}
     </div>
   )
 }

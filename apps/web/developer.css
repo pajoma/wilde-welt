@@ -1,8 +1,7 @@
 .dev-feedback {
   position: fixed;
   z-index: 20;
-  right: 12px;
-  top: 82px;
+  inset: 0 0 auto auto;
   font: 15px / 1.45 system-ui;
   color: #143d4d;
 }
@@ -13,7 +12,6 @@
   box-shadow: none;
   padding: 6px 12px;
 }
-.dev-feedback .dev-launch,
 .dev-feedback .dev-send {
   background: #0d5666;
   color: white;
@@ -118,13 +116,4 @@
 }
 .dev-feedback input {
   margin-bottom: 12px;
-}
-@media (max-width: 760px) {
-  .dev-feedback {
-    top: 68px;
-  }
-  .dev-feedback .dev-launch {
-    padding: 4px 8px;
-    min-height: 36px;
-  }
 }

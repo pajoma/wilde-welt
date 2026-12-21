@@ -8,6 +8,8 @@ export const files = [
   'station.css',
   'crew.tsx',
   'feedback.ts',
+  'DeveloperChat.tsx',
+  'developer.css',
 ] as const
 export type FileName = (typeof files)[number]
 export type Sources = Record<FileName, string>
