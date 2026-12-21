@@ -24,3 +24,5 @@ Die drei Bilder in `apps/web/public` wurden für Wilde Welt mit OpenAI ImageGen 
 Die freigestellten Porträts `nora.webp` und `max.webp` wurden mit OpenAI ImageGen nach dem Figurenblatt für das Projekt erzeugt. Die Projektlizenz gilt im Umfang der verfügbaren Rechte. Beide Figuren sind fiktiv.
 
 Die aktuelle Fassung von Max ist ein eigenständiger Entwurf ohne fotografische Personenvorlage. Die gelbe Jacke und die Kopfhörer machen ihn auf dem Schiff erkennbar.
+
+Die Figuren sind wie die Kulissen in Gouache gemalt. Sichtbare Pinselstriche, warme Lichtflächen und kühle Schatten verbinden Max mit dem Deck und Nora mit der Station. Die bisherigen synthetischen Figuren dienten bei der Neugestaltung mit ImageGen als Vorlage.

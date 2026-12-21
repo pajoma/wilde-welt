@@ -52,26 +52,34 @@ for (const width of [390, 1024]) {
     await click(/Mikrofon einschalten/)
     await click(/Aufnahmen öffnen/)
     await resume('Platz schaffen')
+    await text('Jede Aufnahme braucht einen Platz')
+    await expect(page.locator('.transfer')).toHaveCount(0)
     await expect(page.locator('.speaker img')).toHaveAttribute('alt', 'Max')
     await expect(page.locator('.grid')).toHaveCount(0)
     await page.screenshot({ path: testInfo.outputPath('task.png') })
     if (width === 390) {
       await click('6')
-      await text('1 übrig')
+      await text('Die letzte Abendaufnahme bleibt auf der Boje')
+      await text('An Bord · 6')
+      await text('Auf der Boje · 1')
+      await page.screenshot({ path: testInfo.outputPath('transfer.png') })
       await expect(page.locator('.grid')).toHaveCount(0)
       await click('8')
-      await resume('1 leer')
+      await resume('Ein Platz bleibt leer')
+      await text('für ein Kamerabild')
       await click('Datei 1')
       await click(/Auswahl prüfen/)
       await resume('4 + 3 = 7')
       await click(/Mit Nora/)
     } else await click('7')
     await resume('Alle 7')
+    await text('Klopfen suchen')
     await click(/Weiter/)
     await expect(page.locator('.grid')).toHaveCount(0)
     if (width === 390) {
       await keep(6)
       await text('Kopien weg')
+      await text('doppelt ins Buch')
     }
     await keep(5)
     await resume('5 verschiedene')
@@ -80,6 +88,7 @@ for (const width of [390, 1024]) {
     if (width === 390) {
       await click('1')
       await text('schon Bilder')
+      await text('ohne Bild')
     }
     await click('2')
     await resume('noch 2 Bilder')
@@ -109,8 +118,19 @@ for (const width of [390, 1024]) {
     await text('5 Aufnahmen')
     for (const n of ['8', '7', '3']) {
       await expect(page.locator('.grid')).toHaveCount(0)
-      if (n === '7') await keep(7)
-      else await click(n)
+      if (n === '7') {
+        if (width === 390) {
+          await keep(6)
+          await text('Original fehlen')
+        }
+        await keep(7)
+      } else {
+        if (n === '3' && width === 390) {
+          await click('4')
+          await text('zweimal an')
+        }
+        await click(n)
+      }
       await click(/Weiter/)
       await expect(page.locator('.grid')).toHaveCount(0)
     }

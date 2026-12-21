@@ -498,3 +498,15 @@ main.stage {
 .stage .instrument .grid .counted {
   color: white;
 }
+.transfer {
+  display: flex;
+  justify-content: space-around;
+  gap: 6px;
+  flex-wrap: wrap;
+  background: #082937;
+  color: #92efd5;
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}

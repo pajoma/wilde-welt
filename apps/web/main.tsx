@@ -5,6 +5,7 @@ import { nextMode } from '../../packages/game-engine/index.ts'
 import { solve } from '../../packages/learning-engine/index.ts'
 import { attempt, expedition } from '../../packages/mission-engine/arctic.ts'
 import { playSound, Signal, Speech } from './crew.tsx'
+import { consequence } from './feedback.ts'
 import { type Game, initial, persist } from './save.ts'
 import './station.css'
 
@@ -82,9 +83,14 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
   }
   const reset = { errors: 0, solved: false, hint: false, selected: [] }
   const questions = [
-    `Die Boje schickt uns ${left} Aufnahmen vom Morgen und ${right} vom Abend. Wie viele Plätze soll ich auf dem Gerät frei machen?`,
-    `Im Archiv ${right === 1 ? 'ist' : 'sind'} ${right === 1 ? 'eine Kopie' : right + ' Kopien'}. Wie viele der ${left} Dateien sind Originale?`,
-    `Zu ${right} der ${left} Aufnahmen haben wir schon Bilder. Wie viele Bilder musst du noch von der Kamera anfordern?`,
+    `Wir suchen das Klopfen. Jede Aufnahme braucht einen Platz auf dem Gerät. Morgens gab es ${left} Aufnahmen, abends ${right}. Wie viele Plätze brauchst du?`,
+    `Wir wollen jeden Moment nur einmal ins Buch eintragen. Im Archiv ${right === 1 ? 'ist' : 'sind'} ${right === 1 ? 'eine Kopie' : right + ' Kopien'}. Wie viele der ${left} Dateien sind Originale?`,
+    `Was schwamm beim Klopfen unter dem Eis? Zu ${right} der ${left} Aufnahmen haben wir schon Bilder. Wie viele Bilder fehlen noch?`,
+  ]
+  const reminders = [
+    `Morgens ${left} Aufnahmen, abends ${right}. Wie viele Plätze brauchst du?`,
+    `${left} Dateien, davon ${right === 1 ? 'eine Kopie' : right + ' Kopien'}. Wie viele sind Originale?`,
+    `Zu ${right} von ${left} Aufnahmen haben wir schon Bilder. Wie viele fehlen?`,
   ]
   const strategies = [
     'Starte bei der Zahl vom Morgen. Zähle die vom Abend dazu.',
@@ -97,9 +103,9 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
     'Lass die Häkchen weg. Zähle die Fragezeichen.',
   ]
   const results = [
-    `Alle ${total} Dateien sind da! Moment … Warum höre ich dieselbe Stelle zweimal?`,
-    `${total} verschiedene Aufnahmen sind gesichert. Die Kamera am Eis lief zur selben Zeit!`,
-    `Wir brauchen noch ${total} Bilder. Die Kamera sendet sie gerade. Erinnerst du dich an das Klopfen?`,
+    `Alle ${total} Aufnahmen sind an Bord! Jetzt können wir nach dem Klopfen suchen. Moment … Das klingt doch doppelt!`,
+    `${total} verschiedene Aufnahmen bleiben. Jetzt können wir jeder genau ein Bild der Eiskamera zuordnen.`,
+    `Es fehlten noch ${total} Bilder. Jetzt sind sie da! Finde das Klopfen, dann sehen wir das Bild von genau diesem Moment.`,
   ]
   const missed = errors > 0 && !solved && previous
   const delta = missed ? Math.abs(previous.answer - total) : 0
@@ -209,7 +215,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
               <p>
                 {message ||
                   (g.listening
-                    ? 'Hör dir den Rhythmus an. Wenn wir ihn wiederfinden, können wir das Kamerabild vom selben Augenblick suchen.'
+                    ? 'Die Boje hat unter Wasser mitgehört. Holen wir alle Aufnahmen an Bord! Sonst verpassen wir vielleicht genau dieses Klopfen.'
                     : 'Da! Direkt unter dem Schiff. Ist das nur das Eis? Schalte das Mikrofon an.')}
               </p>
             </Speech>
@@ -258,7 +264,9 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
               {['Platz schaffen', 'Kopien aussortieren', 'Bilder suchen'][step]}
             </h1>
             <Speech nora={Boolean(!solved && (hint || missed || guided))}>
-              {!solved && <p>{questions[step]}</p>}
+              {!solved && (
+                <p>{missed || hint ? reminders[step] : questions[step]}</p>
+              )}
               <div>
                 {solved ? (
                   <p>
@@ -278,13 +286,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                       <p className="notice">
                         {previous.answer}{' '}
                         {short ? 'ist zu wenig' : 'ist zu viel'}.{' '}
-                        {step === 0
-                          ? short
-                            ? `${delta} übrig.`
-                            : `${delta} leer.`
-                          : short
-                            ? 'Zähle noch einmal weiter.'
-                            : 'Prüfe, was du abziehen musst.'}
+                        {consequence(step, Boolean(short), delta)}
                       </p>
                     )}
                     {(hint || missed) && (
@@ -304,6 +306,17 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                   ][step]
                 }
               </small>
+              {step === 0 && (missed || solved) && !guided && (
+                <div className="transfer" role="status">
+                  <span>
+                    An Bord ·{' '}
+                    {missed ? Math.min(previous.answer, total) : total}
+                  </span>
+                  <span>
+                    {missed && !short ? 'Leer' : 'Auf der Boje'} · {delta}
+                  </span>
+                </div>
+              )}
               {showGrid && (
                 <div className="grid">
                   {numbers.slice(0, 10).map((i) => {
