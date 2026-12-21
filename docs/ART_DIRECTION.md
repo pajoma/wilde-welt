@@ -20,3 +20,5 @@ Die drei Bilder in `apps/web/public` wurden für Wilde Welt mit OpenAI ImageGen 
 - `deck.webp` zeigt die Aussicht vom Schiff während der Aufgaben.
 - `sighting.webp` zeigt die Beobachtung erst nach der Zeitwahl. Die Zeichnung ist kein Belegfoto.
 - Das Kompasssymbol in `icon.svg` und die mit Web Audio erzeugte Knackfolge sind Eigenentwicklungen. Das Geräusch ist kein echter Tierlaut.
+
+Die freigestellten Porträts `nora.webp` und `max.webp` wurden mit OpenAI ImageGen nach dem Figurenblatt für das Projekt erzeugt. Die Projektlizenz gilt im Umfang der verfügbaren Rechte. Beide Figuren sind fiktiv.

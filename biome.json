@@ -1,5 +1,13 @@
 {
-  "files": { "includes": ["**", "!**/dist", "!**/node_modules"] },
+  "files": {
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/node_modules",
+      "!**/test-results",
+      "!**/playwright-report"
+    ]
+  },
   "formatter": { "indentStyle": "space" },
   "javascript": {
     "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" }

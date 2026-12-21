@@ -10,3 +10,12 @@
 | Finn      | Lernt vom Kind                               | „Ich habe alles zusammengezählt. Zeigst du mir, was ich doppelt gezählt habe?“ |
 
 Das Kind bestimmt Spitznamen, Avatar, Kleidung und Symbol. Unterschrift und Nummer sind spielerische lokale Gestaltungselemente. Finn greift gezielt einen Denkfehler auf, lässt sich die Lösung zeigen und wiederholt den geprüften richtigen Weg. Bei Unsicherheit hilft Nora. Figuren loben konkrete Strategien.
+
+## Bildreferenz und Stimme für m1
+
+| Person   | Ansicht und Farben                                                                                                                              | Entdeckung                         | Fehlversuch                                                                       | Unsicherheit                                                      |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Dr. Nora | etwa 50, braune Haut, dunkle Locken mit Silbersträhnen, runde Brille, petrolfarbener Parka #17646A, Schal #EBA945, Funkgerät, Blick nach rechts | „Die Uhrzeiten passen zusammen!“   | „Welche Dateien gehören zum selben Ton?“                                          | „Ich weiß noch nicht, wer da schwimmt. Was zeigt die Kamera?“     |
+| Max      | etwa 35, helle Haut, kurzer rotbrauner Bart, Strickmütze #B55232, gelbe Ölzeugjacke #EBA945, Kopfhörer, Blick nach rechts                       | „Da! Im Wasser bewegt sich etwas.“ | „Beim Kopieren habe ich etwas doppelt gespeichert. Lass uns die Kopien weglegen.“ | „Eis oder ein Tier? Mit den Ohren allein komme ich nicht weiter.“ |
+
+Nora prüft zuerst die Belege. Max hört kleine Unterschiede und erzählt auch von eigenen Fehlern. Beide sind erfundene Erwachsene mit natürlichen Proportionen. Die Sprechblase gehört jeweils zur sichtbaren Person.

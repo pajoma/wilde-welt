@@ -31,3 +31,9 @@ Bei zu wenigen Plätzen bleibt eine Datei oder ein Stapel übrig. Bei zu vielen 
 Die Uhrzeiten und Geräusche sind erfunden. Der gedrehte Stoßzahn eines männlichen Narwals kann laut [Norwegischem Polarinstitut](https://npolar.no/en/species/narwhal/) bis zu drei Meter lang werden (geprüft am 21.12.2026). Die Beobachtung im Spiel bezieht sich nur auf das Bild.
 
 Der freiwillige Spieltest mit einem Kind steht aus. Nach dem Spiel fragen, warum die Kopie weggelegt wurde und wozu die Zahl der fehlenden Bilder nötig war.
+
+## Der Funkruf von der Eiskante
+
+Max hat ein Klopfen gehört. Das Kind schaltet das Unterwassermikrofon ein und merkt sich den Rhythmus. Zum Vergleich mit der Kamera reserviert es Speicher, bereinigt die Liste und fordert die fehlenden Bilder an. Erst im Archiv vergleicht es die Tonfolge mit den Zeitstempeln. Ein falscher Treffer zeigt einen anderen Rhythmus und erlaubt einen neuen Versuch. Der Bildfund beweist nicht, wer das Geräusch verursacht hat.
+
+Vor dem ersten Versuch erscheinen nur die Angaben der Aufgabe. Ein gezielter Hinweis erklärt den Rechenweg. Erst auf Wunsch oder nach zwei Fehlversuchen erscheint das Zehnerfeld. Tonfolgen haben lesbare Entsprechungen. Nora und Max sprechen in Sprechblasen neben ihren Porträts.

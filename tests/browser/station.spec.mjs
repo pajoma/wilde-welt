@@ -8,6 +8,12 @@ for (const width of [390, 1024]) {
       page
         .getByRole('button', { name, exact: typeof name === 'string' })
         .click()
+    async function keep(n) {
+      const slider = page.getByRole('slider', { name: 'Originale behalten' })
+      await slider.press('Home')
+      for (let i = 0; i < n; i++) await slider.press('ArrowRight')
+      await click(/Originale sichern/)
+    }
     const text = (value) => expect(page.locator('main')).toContainText(value)
     async function resume(value) {
       await text(value)
@@ -25,6 +31,10 @@ for (const width of [390, 1024]) {
     })
     await context.setOffline(true)
     await resume('Geheimnis')
+    await expect(page.locator('.speaker img')).toHaveAttribute(
+      'alt',
+      'Dr. Nora',
+    )
     await page.screenshot({ path: testInfo.outputPath('station.png') })
     await click(/Expedition starten/)
     await resume('Ausweis')
@@ -39,12 +49,16 @@ for (const width of [390, 1024]) {
       await click(/KI-Demo/)
       await text('Unterwassermikrofon')
     } else await expect(page.getByText(/KI-Demo/)).toHaveCount(0)
+    await click(/Mikrofon einschalten/)
     await click(/Aufnahmen öffnen/)
     await resume('Platz schaffen')
+    await expect(page.locator('.speaker img')).toHaveAttribute('alt', 'Max')
+    await expect(page.locator('.grid')).toHaveCount(0)
     await page.screenshot({ path: testInfo.outputPath('task.png') })
     if (width === 390) {
       await click('6')
       await text('1 übrig')
+      await expect(page.locator('.grid')).toHaveCount(0)
       await click('8')
       await resume('1 leer')
       await click('Datei 1')
@@ -54,23 +68,29 @@ for (const width of [390, 1024]) {
     } else await click('7')
     await resume('Alle 7')
     await click(/Weiter/)
+    await expect(page.locator('.grid')).toHaveCount(0)
     if (width === 390) {
-      await click('6')
+      await keep(6)
       await text('Kopien weg')
     }
-    await click('5')
+    await keep(5)
     await resume('5 verschiedene')
     await click(/Weiter/)
+    await expect(page.locator('.grid')).toHaveCount(0)
     if (width === 390) {
       await click('1')
-      await text('Fragezeichen')
+      await text('schon Bilder')
     }
     await click('2')
     await resume('noch 2 Bilder')
     await click(/Weiter/)
+    await expect(page.locator('.grid')).toHaveCount(0)
     await resume('Eine Spur')
+    await page.screenshot({ path: testInfo.outputPath('archive.png') })
     await expect(page.locator('body')).not.toContainText('Narwal')
-    await click('09:12')
+    await click(/12:48/)
+    await text('anderer Rhythmus')
+    await click(/09:12/)
     await resume('Ein Narwal')
     await click(/Ins Forschungsbuch/)
     await click(/12:48/)
@@ -84,18 +104,34 @@ for (const width of [390, 1024]) {
     )
     await click('Schließen')
     await click(/Neue Aufnahmen/)
+    await click(/Mikrofon einschalten/)
     await click(/Aufnahmen öffnen/)
     await text('5 Aufnahmen')
     for (const n of ['8', '7', '3']) {
-      await click(n)
+      await expect(page.locator('.grid')).toHaveCount(0)
+      if (n === '7') await keep(7)
+      else await click(n)
       await click(/Weiter/)
+      await expect(page.locator('.grid')).toHaveCount(0)
     }
     await text('Eine Spur')
-    await click('12:48')
+    await click(/12:48/)
     await click(/Ins Forschungsbuch/)
     await click(/12:48/)
     await resume('Basiskarte 01')
     await click('Einstellungen')
     await expect(page.locator('dialog')).toContainText('1 Entdeckung')
+    await click('Expedition neu starten')
+    await resume('Geheimnis')
+    await click(/Expedition starten/)
+    await click(/An Bord/)
+    await click(/Mikrofon einschalten/)
+    await click(/Aufnahmen öffnen/)
+    await click('Hilfe')
+    await expect(page.locator('.grid')).toBeVisible()
+    await expect(page.locator('.speaker img')).toHaveAttribute(
+      'alt',
+      'Dr. Nora',
+    )
   })
 }

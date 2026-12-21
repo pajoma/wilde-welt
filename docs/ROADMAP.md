@@ -35,3 +35,9 @@ Zahlen bis 20, weitere Regionen, Sprachmodus, individuelles Team, Quartett, Stat
 ## R3 · Weltreise
 
 Zahlen bis 100, Multiplikation, Division, Maße, eigene Projekte und regionsübergreifende Forschung. Vor öffentlichem Dienst Datenschutz, Betrieb, Medienrechte und optionales Abo prüfen.
+
+### Überarbeitung der ersten Expedition
+
+1. Den Einstieg über das Mikrofon und die Zuordnung im Archiv im Browser prüfen.
+2. Sprechblasen mit den Figuren verbinden und das Zählbild als Hilfe zurückhalten.
+3. Aufnahmegerät, Dateiliste und Kamera mit der Lösung bedienen und beide Spielpfade offline erneut prüfen.

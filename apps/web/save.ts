@@ -22,6 +22,7 @@ export const initial = {
   time: '',
   voice: 1,
   volume: 0.6,
+  listening: false,
   chat: false,
 }
 export type Game = typeof initial
