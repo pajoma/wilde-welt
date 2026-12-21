@@ -57,3 +57,7 @@ Den Bildbogen durch drei eigene Hintergründe ersetzen. Auf dem Tablet in beiden
 ### Platz auf dem Tablet
 
 Aufgabe im Querformat in drei Bereiche aufteilen, im Hochformat die Tastatur über die Breite ziehen und beide Ausrichtungen mit langen Rückmeldungen prüfen.
+
+### Hauptaktion
+
+Den nächsten Schritt je Szene kennzeichnen und die Tastengröße beim Start, am Mikrofon, beim Sichern und beim Weitergehen im Browser prüfen.

@@ -138,13 +138,42 @@ h2 {
 p {
   margin: 14px 0;
 }
-.primary {
-  background: #ffc25b;
-  border-color: #bc731c;
-  box-shadow: 0 4px #b36a21;
-  padding: 12px 22px;
-  margin-top: 8px;
+button.primary {
   width: 100%;
+  min-height: 72px;
+  margin: 12px 0 6px;
+  padding: 12px 16px;
+  border: 3px solid #fff3c9;
+  border-radius: 20px;
+  color: #092d3b;
+  background: linear-gradient(#ffbd43, #ff9528);
+  box-shadow:
+    0 5px #a4450d,
+    0 8px 14px #0625364d;
+  font-size: clamp(21px, 2.2vw, 26px);
+  font-weight: 850;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+button.primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px #a4450d;
+}
+button.primary:focus-visible {
+  outline: 4px solid #0b8091;
+  outline-offset: 4px;
+}
+.dial .primary {
+  width: calc(100% - 64px);
+  margin-right: 10px;
+  vertical-align: middle;
+}
+@media (max-width: 760px) {
+  button.primary {
+    min-height: 64px;
+    font-size: 20px;
+    padding: 10px;
+  }
 }
 .row {
   justify-content: center;
@@ -203,7 +232,7 @@ dialog::backdrop {
   background: #dedcd6;
   border-color: #bfbab2;
 }
-.instrument button {
+.instrument button:where(:not(.primary)) {
   color: #123e50;
   margin: 3px;
 }
@@ -222,7 +251,7 @@ dialog::backdrop {
   padding: 0;
 }
 .pad button:last-child {
-  background: #ffc25b;
+  background: #b7e3e7;
   color: #123e50;
 }
 .notice {
@@ -392,7 +421,7 @@ main.stage {
   margin: 0;
 }
 .instrument .pad button:last-child {
-  background: #ffc25b;
+  background: #b7e3e7;
 }
 .signal,
 .dial output {

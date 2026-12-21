@@ -175,7 +175,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
               className="primary"
               onClick={() => update({ scene: 'badge' })}
             >
-              Expedition starten　→
+              Expedition starten →
             </button>
           </>
         )}
@@ -232,6 +232,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
               {g.listening && <Signal pattern={target} />}
               <button
                 type="button"
+                className={g.listening ? undefined : 'primary'}
                 onClick={() => {
                   playSound(g.volume, target)
                   say('')
@@ -459,7 +460,11 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                     value={dial}
                     onChange={(e) => setDial(e.target.valueAsNumber)}
                   />
-                  <button type="button" onClick={() => submit(dial)}>
+                  <button
+                    type="button"
+                    className="primary"
+                    onClick={() => submit(dial)}
+                  >
                     Originale sichern
                   </button>
                   <button

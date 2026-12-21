@@ -30,3 +30,5 @@ Die Figuren sind wie die Kulissen in Gouache gemalt. Sichtbare Pinselstriche, wa
 Die Kulissen `buoy.webp`, `studio.webp` und `camera.webp` wurden mit ImageGen nach dem gemalten Schiffsdeck erstellt. Die Projektlizenz gilt im Umfang der verfügbaren Rechte. Jede Aufgabe füllt den Bildschirm. Die Motive im oberen Bilddrittel bleiben zwischen den Bedienelementen sichtbar.
 
 Im Tablet-Querformat stehen Figur, Frage und Gerät nebeneinander. Im Hochformat teilen sich Figur und Frage eine Zeile über dem breiten Gerät. Der obere Teil bleibt für die jeweilige Kulisse frei.
+
+Die nächste Aktion bekommt eine große orange Taste mit dunkelblauer Schrift, heller Kontur und deutlicher Druckkante. Sobald das Mikrofon läuft, wandert die Hervorhebung zur nächsten Frage. Hilfe und Wiederholen bleiben zurückhaltend. Unter mehreren möglichen Antworten bleibt jede Wahl gleichwertig.

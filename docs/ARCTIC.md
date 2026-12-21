@@ -51,3 +51,5 @@ Die Hörprobe verrät den Rhythmus, aber keine Uhrzeit. Das Kind fragt Max, welc
 Jede der drei Rechenfragen hat eine eigene bildschirmfüllende Kulisse. Beide Zahlenfolgen verwenden dieselben Motive. Der Hintergrund bleibt bis zum nächsten Auftrag bestehen, auch bei Hilfen und Rückmeldungen. Auf dem Tablet bleiben die Eingaben im Hoch- und Querformat ohne Scrollen erreichbar.
 
 Die Sprechblase bleibt nahe an der Figur. Auch bei einer falschen Antwort oder geöffneter Hilfe müssen auf dem Tablet alle Tasten erreichbar bleiben, ohne dass sich Sprechblase und Eingabe überdecken.
+
+Die Hauptaktion ist auf dem Tablet mindestens 72 CSS-Pixel hoch, auf dem Smartphone mindestens 64. Bei der Auswahl von Zahlen oder Uhrzeiten darf keine Antwort als nächster Schritt hervorgehoben werden.
