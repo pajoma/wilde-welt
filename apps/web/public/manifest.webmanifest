@@ -1,0 +1,9 @@
+{
+  "name": "Wilde Welt",
+  "short_name": "Wilde Welt",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#123e50",
+  "background_color": "#cee9ec",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

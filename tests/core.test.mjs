@@ -1,11 +1,11 @@
-import test from 'node:test'
 import assert from 'node:assert/strict'
-import { solve } from '../packages/learning-engine/index.ts'
-import { parseTask } from '../packages/content-schema/index.ts'
-import { check } from '../packages/mission-engine/index.ts'
-import { nextMode } from '../packages/game-engine/index.ts'
-import { choose } from '../packages/ai/index.ts'
+import test from 'node:test'
 import sample from '../content/missions/import.json' with { type: 'json' }
+import { choose } from '../packages/ai/index.ts'
+import { parseTask } from '../packages/content-schema/index.ts'
+import { nextMode } from '../packages/game-engine/index.ts'
+import { solve } from '../packages/learning-engine/index.ts'
+import { check } from '../packages/mission-engine/index.ts'
 
 test('import requires seven slots', () => {
   const task = parseTask(sample)
@@ -31,11 +31,17 @@ test('all pairs in the first number range', () => {
 })
 
 test('repeat errors replace guessing with support', () => {
-  assert.deepEqual([0,1,2,3,4].map(nextMode), ['input','input','model','guided','guided'])
+  assert.deepEqual([0, 1, 2, 3, 4].map(nextMode), [
+    'input',
+    'input',
+    'model',
+    'guided',
+    'guided',
+  ])
 })
 
 test('selection accepts only known candidates', () => {
-  assert.equal(choose(['a','b'], 'unknown'), 'a')
-  assert.equal(choose(['a','b'], 'b'), 'b')
+  assert.equal(choose(['a', 'b'], 'unknown'), 'a')
+  assert.equal(choose(['a', 'b'], 'b'), 'b')
   assert.throws(() => choose([]))
 })

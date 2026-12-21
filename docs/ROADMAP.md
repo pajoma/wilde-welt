@@ -16,6 +16,14 @@ Jede Änderung beginnt mit dem Spielerlebnis. Danach folgen prüfbare Spezifikat
 3. IndexedDB, installierbare PWA und optionale Textgespräche ergänzen. Alle Abnahmepfade offline und mit simuliertem Anbieter testen.
 4. Freiwilligen Spieltest durchführen und anhand der Fragen aus VISION.md priorisieren.
 
+### Prototyp auf m1
+
+Vom Funkruf geht es mit lokalem Spitznamen und Abzeichen aufs Schiff. Drei Entscheidungen auf dem Klemmbrett führen über das Bild zur Buchseite. Nach zwei Fehlversuchen belegt das Kind Plätze einzeln. Nach dem dritten Versuch zeigt Nora die Rechnung und bietet eine neue Aufgabe an. Die Basiskarte bleibt beim erneuten Spielen erhalten.
+
+1. Rechenfolgen, Hilfen und lokalen Gesprächsersatz mit synthetischen Fällen testen.
+2. Station, Deck und Buch verbinden. Den Spielstand mit Versuchen in einem Datensatz sichern.
+3. Produktionsbuild offline testen, auf Tablet und Telefon prüfen und danach einen freiwilligen Spieltest vorbereiten.
+
 ## R1 · Arktis
 
 Station, Weltkarte, fünf Tiere, Fernglas, Ränge, Finn und dynamische Wiederholungen. Kompetenzmodell mit synthetischen Verläufen prüfen. Elternansicht, OIDC und Synchronisierung erst nach bestandenen Zugriffstests aktivieren. Offline auf Tablet spielen und am Smartphone genau einen synchronisierten Verlauf sehen.

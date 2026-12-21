@@ -11,3 +11,12 @@ Naturgetreue Proportionen, handgemalte Texturen und ruhige Bewegungen. Die Arkti
 Für Figuren zuerst Referenzblatt mit Ansichten und Farbwerten erstellen. Hintergrund, Tier, Geräusche und Bedienelemente getrennt liefern. Im Lexikon später lizenzierte Fotos ergänzen. Quartettporträts erhalten einheitliche Ausschnitte.
 
 Tablet quer bei 1024 × 768 und Elternansicht bei 390 × 844 prüfen. Ziele mindestens 48 CSS-Pixel groß. Tippen als Alternative zum Ziehen, Tastaturfokus, Vorlesen, Untertitel, reduzierte Bewegung und getrennte Lautstärken vorsehen. Geräusche während Aufgaben absenken.
+
+## Medien des Prototyps
+
+Die drei Bilder in `apps/web/public` wurden für Wilde Welt mit OpenAI ImageGen erzeugt. Die Projektlizenz gilt im Umfang der verfügbaren Rechte. Es wurden keine fremden Fotos oder Tonaufnahmen übernommen.
+
+- `station.webp` zeigt den Arbeitsplatz mit Funkgerät am Fjord.
+- `deck.webp` zeigt die Aussicht vom Schiff während der Aufgaben.
+- `sighting.webp` zeigt die Beobachtung erst nach der Zeitwahl. Die Zeichnung ist kein Belegfoto.
+- Das Kompasssymbol in `icon.svg` und die mit Web Audio erzeugte Knackfolge sind Eigenentwicklungen. Das Geräusch ist kein echter Tierlaut.

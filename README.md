@@ -1,10 +1,12 @@
 # Wilde Welt
 
-*Dein Abenteuer als Tierforscher*
+_Dein Abenteuer als Tierforscher_
 
 „Ich habe sieben Aufnahmen, aber zwei sind Kopien. Wie viele müssen wir wirklich anhören?“ In Wilde Welt erleben Grundschulkinder auf Expeditionen, wofür sie Mathematik brauchen.
 
-**Stand · technisches Grundgerüst.** Die Startseite zeigt eine Funknachricht aus Spitzbergen. Die spielbare Expedition, Anmeldung, KI und Offline-Synchronisierung folgen nach dem [Releaseplan](docs/ROADMAP.md).
+**Stand auf m1 · spielbarer R0-Prototyp.** Du erstellst einen lokalen Ausweis, ordnest mit Max Aufnahmen und entdeckst ein Tier. Die drei Aufgaben bieten Hilfen und einen zweiten Datensatz. Im Zahnrad-Menü lässt sich eine simulierte Textfrage an Nora aktivieren. Es gibt keine Anmeldung und keine Verbindung zu einem KI-Dienst.
+
+Für den Offline-Test zuerst `pnpm build` und dann `pnpm exec vite preview apps/web` starten. Die angezeigte lokale Adresse einmal online öffnen und die Installation des Service Workers abwarten. Danach im selben Browser offline neu laden. Die Entwicklungsvorschau hat keinen Offline-Cache. Der Spielstand liegt in IndexedDB. Zum Neustart alle Websitedaten dieser lokalen Adresse löschen.
 
 ## Lokal starten
 
@@ -24,12 +26,12 @@ Der lokale Webserver zeigt die Vorschau. In einem zweiten Terminal startet `pnpm
 
 ## Projekt lesen
 
-| Phase | Dokumente |
-|---|---|
-| Design | [Vision](docs/VISION.md), [Spiel](docs/GAME_DESIGN.md), [Welt](docs/WORLD.md), [Team](docs/CHARACTERS.md), [Gestaltung](docs/ART_DIRECTION.md) |
+| Phase         | Dokumente                                                                                                                                                                                                                     |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Design        | [Vision](docs/VISION.md), [Spiel](docs/GAME_DESIGN.md), [Welt](docs/WORLD.md), [Team](docs/CHARACTERS.md), [Gestaltung](docs/ART_DIRECTION.md)                                                                                |
 | Spezifikation | [Erste Expedition](docs/ARCTIC.md), [Didaktik](docs/PEDAGOGY.md), [Lernsteuerung](docs/LEARNING_ENGINE.md), [KI](docs/AI.md), [Architektur](docs/ARCHITECTURE.md), [Inhalte](docs/CONTENT.md), [Datenschutz](docs/PRIVACY.md) |
-| Planung | [Roadmap](docs/ROADMAP.md) |
-| Umsetzung | [Agent-Anleitung](AGENTS.md), [Skills](skills/) |
+| Planung       | [Roadmap](docs/ROADMAP.md)                                                                                                                                                                                                    |
+| Umsetzung     | [Agent-Anleitung](AGENTS.md), [Skills](skills/)                                                                                                                                                                               |
 
 ## Lizenz
 

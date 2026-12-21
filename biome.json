@@ -1,5 +1,7 @@
 {
   "files": { "includes": ["**", "!**/dist", "!**/node_modules"] },
   "formatter": { "indentStyle": "space" },
-  "javascript": { "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" } }
+  "javascript": {
+    "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" }
+  }
 }

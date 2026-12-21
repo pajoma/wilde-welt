@@ -1,4 +1,5 @@
 ---
+
 name: verify-pedagogy
 description: Missionen auf Lernziel, Transfer und Hilfestellungen prüfen.
 ---

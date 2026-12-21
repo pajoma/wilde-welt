@@ -1,4 +1,5 @@
 ---
+
 name: generate-assets
 description: Projektillustrationen für Spielwelt oder Tierbuch vorbereiten und erzeugen.
 ---
