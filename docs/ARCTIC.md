@@ -43,3 +43,7 @@ Vor dem ersten Versuch erscheinen nur die Angaben der Aufgabe. Ein gezielter Hin
 Das Kind sucht das Klopfen in den Aufnahmen der Boje. Auf dem Bordgerät braucht jede Aufnahme einen Platz. Die Boje sendet zuerst die Morgenaufnahmen. Bei sechs Plätzen bleibt die letzte Abendaufnahme auf der Boje. Sie lässt sich erst nach dem erneuten Versuch an Bord anhören. Ein zusätzlicher Platz bleibt leer. Die Anzeige nennt den Ort der Dateien erst nach der Eingabe.
 
 Kopien würden denselben Moment zweimal ins Buch bringen. Eine fehlende Aufnahme könnte die Spur enthalten. Zu jeder verschiedenen Aufnahme soll es ein Kamerabild geben, damit die Mannschaft sieht, was zur selben Zeit unter dem Eis war.
+
+## Die fehlende Uhrzeit
+
+Die Hörprobe verrät den Rhythmus, aber keine Uhrzeit. Das Kind fragt Max, welches Kamerabild dazu gehört. Auf der Boje liegen die vollständigen Aufnahmen mit Uhrzeiten. Erst am Bordcomputer kann das Team sie mit den Bildern vergleichen. Das Kind erlebt vor der ersten Rechnung, warum jede Aufnahme wichtig ist und warum auch die Bilder Platz brauchen. Die Erklärung lässt sich vor der ersten Eingabe erneut öffnen.

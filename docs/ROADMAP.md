@@ -45,3 +45,7 @@ Zahlen bis 100, Multiplikation, Division, Maße, eigene Projekte und regionsübe
 ### Rückmeldung an Bord
 
 Zuerst den Zweck jeder Rechnung und die Folgen beider Fehlerrichtungen prüfen. Danach den Übertragungsstand beim Import zeigen und die gemalten Figuren vor beiden Kulissen testen.
+
+### Einstieg über die Hörprobe
+
+Die fehlende Uhrzeit als Ausgangsfrage einführen, den Weg von der Boje zum Bordcomputer zeigen und erst danach den Speicher aufteilen. Den Zwischenschritt offline neu laden und beide Zahlenfolgen prüfen.

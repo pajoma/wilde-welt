@@ -4,6 +4,7 @@ export const initial = {
     | 'station'
     | 'badge'
     | 'deck'
+    | 'transfer'
     | 'task'
     | 'time'
     | 'photo'

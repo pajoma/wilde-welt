@@ -83,7 +83,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
   }
   const reset = { errors: 0, solved: false, hint: false, selected: [] }
   const questions = [
-    `Wir suchen das Klopfen. Jede Aufnahme braucht einen Platz auf dem Gerät. Morgens gab es ${left} Aufnahmen, abends ${right}. Wie viele Plätze brauchst du?`,
+    `Die Boje hat morgens ${left} Aufnahmen gemacht und abends ${right}. Jede Aufnahme braucht einen Platz auf dem Bordcomputer. Den Rest lassen wir für die Bilder frei. Wie viele Plätze brauchst du für die Aufnahmen?`,
     `Wir wollen jeden Moment nur einmal ins Buch eintragen. Im Archiv ${right === 1 ? 'ist' : 'sind'} ${right === 1 ? 'eine Kopie' : right + ' Kopien'}. Wie viele der ${left} Dateien sind Originale?`,
     `Was schwamm beim Klopfen unter dem Eis? Zu ${right} der ${left} Aufnahmen haben wir schon Bilder. Wie viele Bilder fehlen noch?`,
   ]
@@ -215,7 +215,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
               <p>
                 {message ||
                   (g.listening
-                    ? 'Die Boje hat unter Wasser mitgehört. Holen wir alle Aufnahmen an Bord! Sonst verpassen wir vielleicht genau dieses Klopfen.'
+                    ? 'Hörst du das Klopfen? Die Kamera unter dem Eis macht ständig Bilder. Ich möchte sehen, wer da vorbeischwamm. Die Uhrzeit fehlt bei dieser Hörprobe!'
                     : 'Da! Direkt unter dem Schiff. Ist das nur das Eis? Schalte das Mikrofon an.')}
               </p>
             </Speech>
@@ -250,11 +250,38 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                 <button
                   type="button"
                   className="primary"
-                  onClick={() => update({ scene: 'task' })}
+                  onClick={() => update({ scene: 'transfer' })}
                 >
-                  Aufnahmen öffnen →
+                  Wie finden wir die Uhrzeit? →
                 </button>
               )}
+            </div>
+          </>
+        )}
+        {scene === 'transfer' && (
+          <>
+            <h1>Wann hat es geklopft?</h1>
+            <Speech>
+              <p>
+                Auf der Boje steht bei jeder Aufnahme die Uhrzeit. Lade die
+                Aufnahmen auf den Bordcomputer. Dort können wir das Klopfen
+                suchen und das Bild von genau dieser Uhrzeit ansehen.
+              </p>
+              <p>
+                Lass Platz für alle Aufnahmen! Passt eine nicht mehr auf den
+                Computer, bleibt sie auf der Boje. Genau die fehlende Aufnahme
+                könnte das Klopfen enthalten.
+              </p>
+            </Speech>
+            <div className="instrument">
+              <small>Boje → Bordcomputer</small>
+              <button
+                type="button"
+                className="primary"
+                onClick={() => update({ scene: 'task' })}
+              >
+                Speicher aufteilen →
+              </button>
             </div>
           </>
         )}
@@ -450,6 +477,14 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                     ?
                   </button>
                 </div>
+              )}
+              {step === 0 && !solved && !errors && !hint && (
+                <button
+                  type="button"
+                  onClick={() => update({ scene: 'transfer' })}
+                >
+                  Warum alle Aufnahmen?
+                </button>
               )}
             </div>
           </>
