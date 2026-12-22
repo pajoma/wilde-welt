@@ -6,7 +6,7 @@ Naturgetreue Proportionen, handgemalte Texturen und ruhige Bewegungen. Die Arkti
 
 1. Station im Querformat. Links das Funkgerät, mittig der Ausweis, rechts ein Fenster zum Eis. Nora spricht in kurzen Sätzen.
 2. An Deck führt Max zum Aufnahmegerät. Die Szene bleibt beim Rechnen sichtbar. Auf dem Klemmbrett liegen zwei Reihen mit je fünf Plätzen. Zahlenblock und Hilfe bleiben erreichbar.
-3. Das Klemmbrett klappt ein. Erst jetzt erscheint das Tier. Die Doppelseite zeigt links die Zeichnung, rechts die Beobachtung und die nächste offene Frage.
+3. Das Klemmbrett klappt ein. Erst jetzt erscheint das Tier. Die Doppelseite zeigt links das Vergleichsfoto, rechts die Beobachtung und die nächste offene Frage.
 
 Für Figuren zuerst Referenzblatt mit Ansichten und Farbwerten erstellen. Hintergrund, Tier, Geräusche und Bedienelemente getrennt liefern. Im Lexikon später lizenzierte Fotos ergänzen. Quartettporträts erhalten einheitliche Ausschnitte.
 
@@ -14,18 +14,18 @@ Tablet quer bei 1024 × 768 und Elternansicht bei 390 × 844 prüfen. Ziele mind
 
 ## Medien des Prototyps
 
-Die drei Bilder in `apps/web/public` wurden für Wilde Welt mit OpenAI ImageGen erzeugt. Die Projektlizenz gilt im Umfang der verfügbaren Rechte. Es wurden keine fremden Fotos oder Tonaufnahmen übernommen.
+Die gemalten Kulissen in `apps/web/public` wurden für Wilde Welt mit OpenAI ImageGen erzeugt. Die Projektlizenz gilt im Umfang der verfügbaren Rechte.
 
 - `station.webp` zeigt den Arbeitsplatz mit Funkgerät am Fjord.
 - `deck.webp` zeigt die Aussicht vom Schiff während der Aufgaben.
-- `sighting.webp` zeigt die Beobachtung erst nach der Zeitwahl. Die Zeichnung ist kein Belegfoto.
+- `sighting.webp` zeigt die Beobachtung erst nach der Zeitwahl. Das echte Vergleichsfoto zeigt Narwale in Nordkanada. Dr. Kristin Laidre, Polar Science Center, UW · NOAA/OAR/OER. [Original und Rechteangabe bei Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pod_Monodon_monoceros.jpg), dort als Public Domain ausgewiesen. Für die App verkleinert und als WebP gespeichert.
 - Das Kompasssymbol in `icon.svg` und die mit Web Audio erzeugte Knackfolge sind Eigenentwicklungen. Das Geräusch ist kein echter Tierlaut.
 
 Die freigestellten Porträts `nora.webp` und `max.webp` wurden mit OpenAI ImageGen nach dem Figurenblatt für das Projekt erzeugt. Die Projektlizenz gilt im Umfang der verfügbaren Rechte. Beide Figuren sind fiktiv.
 
 Die aktuelle Fassung von Max ist ein eigenständiger Entwurf ohne fotografische Personenvorlage. Die gelbe Jacke und die Kopfhörer machen ihn auf dem Schiff erkennbar.
 
-Die Figuren sind wie die Kulissen in Gouache gemalt. Sichtbare Pinselstriche, warme Lichtflächen und kühle Schatten verbinden Max mit dem Deck und Nora mit der Station. Die bisherigen synthetischen Figuren dienten bei der Neugestaltung mit ImageGen als Vorlage.
+Nur die Kulissen sind in Gouache gemalt. Max und Nora sind fotorealistische, synthetische Figuren. Als Vorlage für ImageGen dienten ihre bisherigen gemalten Porträts.
 
 Die Kulissen `buoy.webp`, `studio.webp` und `camera.webp` wurden mit ImageGen nach dem gemalten Schiffsdeck erstellt. Die Projektlizenz gilt im Umfang der verfügbaren Rechte. Jede Aufgabe füllt den Bildschirm. Die Motive im oberen Bilddrittel bleiben zwischen den Bedienelementen sichtbar.
 
@@ -37,4 +37,6 @@ Im lokalen Feedbackmodus öffnet eine Taste am Bildschirmrand eine Seitenleiste.
 
 Der Feedbackchat teilt sich die Breite mit dem Spiel. Die gesamte Szene weicht nach links aus. Auf schmalen Geräten wechselt die Ansicht vollständig zum Chat. Beim Schließen bleibt der Spielstand erhalten.
 
-Die fünf Max-Porträts wurden mit ImageGen aus der bisherigen gemalten Spielfigur entwickelt. Die Deckpose dient als Vorlage für die vier weiteren Ausschnitte. Sie teilen sich Haarfarbe, Kleidung und Proportionen. Die Projektlizenz gilt im Umfang der verfügbaren Rechte.
+Die fünf Max-Porträts wurden mit ImageGen aus der bisherigen gemalten Spielfigur entwickelt. Sie teilen sich Haarfarbe, Kleidung und Proportionen. Die Projektlizenz gilt im Umfang der verfügbaren Rechte.
+
+Die kleinen Geräteansichten in `Equipment.tsx` sind selbst gezeichnete technische Schemata. Linien, Achsen und türkis markierte Bauteile unterscheiden sie von den Kulissen. Die Zeichnungen sind nicht maßstäblich.

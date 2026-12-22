@@ -5,6 +5,7 @@ import { nextMode } from '../../packages/game-engine/index.ts'
 import { solve } from '../../packages/learning-engine/index.ts'
 import { attempt, expedition } from '../../packages/mission-engine/arctic.ts'
 import { playSound, Signal, Speech } from './crew.tsx'
+import { Equipment } from './Equipment.tsx'
 import { consequence } from './feedback.ts'
 import { type Game, initial, persist } from './save.ts'
 import './station.css'
@@ -238,7 +239,9 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
               </p>
             </Speech>
             <div className="instrument">
-              <small>Unterwassermikrofon · Boje 01</small>
+              <Equipment kind="hydrophone">
+                Unterwassermikrofon · Boje 01
+              </Equipment>
               {g.listening && <Signal pattern={target} />}
               <button
                 type="button"
@@ -293,7 +296,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
               </p>
             </Speech>
             <div className="instrument">
-              <small>Boje → Bordcomputer</small>
+              <Equipment kind="buoy">Boje → Bordcomputer</Equipment>
               <button
                 type="button"
                 className="primary"
@@ -346,7 +349,11 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
               </div>
             </Speech>
             <div className={'instrument device-' + step}>
-              <small>
+              <Equipment
+                kind={
+                  step === 0 ? 'computer' : step === 1 ? 'headphones' : 'camera'
+                }
+              >
                 {
                   [
                     'Speicher · Plätze reservieren',
@@ -354,7 +361,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                     'Funkgerät · Bilder anfordern',
                   ][step]
                 }
-              </small>
+              </Equipment>
               {step === 0 && (missed || solved) && !guided && (
                 <div className="transfer" role="status">
                   <span>
@@ -561,9 +568,13 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
             <figure>
               <img
                 src="/sighting.webp"
-                alt="Narwal mit langem, gedrehtem Stoßzahn unter dem Eis"
+                alt="Mehrere Narwale an der Wasseroberfläche. Links ragt ein langer Stoßzahn aus dem Wasser."
               />
-              <figcaption>Spitzbergen · {g.time} Uhr</figcaption>
+              <figcaption>
+                Vergleichsfoto · Nordkanada
+                <br />
+                Dr. Kristin Laidre · UW / NOAA
+              </figcaption>
             </figure>
             <section>
               {book && (
@@ -571,17 +582,19 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                   {g.symbol} {g.name} · Basiskarte 01
                 </small>
               )}
-              <h1>{book ? 'Narwal' : 'Ein Narwal!'}</h1>
+              <h1>{book ? 'Narwal' : 'Narwale!'}</h1>
               {book ? (
                 <p>
-                  Du hast die Kopie erkannt. So zählen wir jede Aufnahme nur
-                  einmal. Wie viele Tiere es sind, wissen wir noch nicht.
+                  Spitzbergen · {g.time} Uhr im Spiel. Du hast die Kopie
+                  erkannt. So zählen wir jede Aufnahme nur einmal. Wie viele
+                  Tiere bei uns waren, wissen wir noch nicht.
                 </p>
               ) : (
                 <Speech pose="discovery">
                   <p>
-                    Siehst du den langen Stoßzahn? Da schwimmt ein Narwal! Ob er
-                    das Klopfen gemacht hat, wissen wir noch nicht.
+                    Um {g.time} Uhr hat unsere Kamera einen Narwal entdeckt! Auf
+                    diesem Foto aus Kanada siehst du links einen Stoßzahn. Ob
+                    das Klopfen von einem Narwal kam, wissen wir noch nicht.
                   </p>
                 </Speech>
               )}

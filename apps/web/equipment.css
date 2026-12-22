@@ -1,0 +1,40 @@
+.instrument .equipment {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+.instrument .equipment svg {
+  flex: 0 0 auto;
+  width: clamp(78px, 9vw, 108px);
+  color: #e4faff;
+  border: 1px solid #6394a3;
+  border-radius: 8px;
+  padding: 3px;
+  background-color: #0a3042;
+  background-image:
+    linear-gradient(#8ed8eb14 1px, transparent 1px),
+    linear-gradient(90deg, #8ed8eb14 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+.equipment .component {
+  stroke: #76f6d7;
+  fill: #36cba32e;
+}
+.instrument .equipment small {
+  margin: 0;
+}
+.scene-photo figcaption,
+.scene-book figcaption {
+  font:
+    15px / 1.35 system-ui,
+    sans-serif;
+}
+@media (min-width: 761px) and (orientation: landscape) {
+  .scene-photo figure img {
+    width: auto;
+    max-width: 100%;
+    max-height: 21dvh;
+  }
+}

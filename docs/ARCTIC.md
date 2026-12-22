@@ -55,3 +55,7 @@ Die Sprechblase bleibt nahe an der Figur. Auch bei einer falschen Antwort oder g
 Die Hauptaktion ist auf dem Tablet mindestens 72 CSS-Pixel hoch, auf dem Smartphone mindestens 64. Bei der Auswahl von Zahlen oder Uhrzeiten darf keine Antwort als nächster Schritt hervorgehoben werden.
 
 Beim Betreten des Decks lauscht Max. Bei der Übertragung und der Speicherfrage benutzt er sein Tablet. Beim Sortieren hört er konzentriert zu. Beim Bildabruf und im Archiv schaut er auf einen Monitor. Erst das passende Kamerabild löst seinen Jubel aus. Nora übernimmt weiterhin die Hilfen.
+
+## Sachbilder
+
+Die technischen Zeichnungen zeigen das Unterwassermikrofon, die Funkboje, den Bordcomputer, den Kopfhörer und die Eiskamera. Sie geben keine Rechenergebnisse vor. Das Foto erscheint erst nach der Wahl des richtigen Zeitstempels. Die Bildbeschreibung des [Originals](https://commons.wikimedia.org/wiki/File:Pod_Monodon_monoceros.jpg) nennt eine Gruppe Narwale. Laut Metadaten entstand das Bild im August 2005 in Nordkanada. Geprüft am 22.12.2026. Die Uhrzeit der Aufnahme im Spiel gehört nicht zum Foto.

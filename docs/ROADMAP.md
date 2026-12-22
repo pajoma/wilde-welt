@@ -69,3 +69,7 @@ Die Vorschau nur auf dem lokalen Gerät ohne Schlüsseleingabe aktivieren, den K
 ### Max in der Expedition
 
 Die fünf Posen den Szenen zuordnen und beim Offline-Durchlauf Bildwechsel, Neuladen und Übergaben an Nora prüfen.
+
+### Sachbilder
+
+Das Vergleichsfoto mit Herkunft kennzeichnen, die Geräteansichten in die Bedienflächen einfügen und Erkennbarkeit und Offline-Laden in beiden Ausrichtungen prüfen.

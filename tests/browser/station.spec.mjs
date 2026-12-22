@@ -44,6 +44,12 @@ for (const [width, height] of [
     }
     async function checkArt(name) {
       await checkMax('max-' + name)
+      const labels = {
+        buoy: 'Bordcomputer',
+        studio: 'Kopfhörer',
+        camera: 'Unterwasserkamera',
+      }
+      await expect(page.getByRole('img', { name: labels[name] })).toBeVisible()
       const scene = page.locator('.expedition')
       await expect(scene).toHaveCSS(
         'background-image',
@@ -99,6 +105,9 @@ for (const [width, height] of [
     await primary(/An Bord/)
     await resume('Ahoi')
     await checkMax('max')
+    await expect(
+      page.getByRole('img', { name: 'Unterwassermikrofon' }),
+    ).toBeVisible()
     await page.screenshot({ path: testInfo.outputPath('deck.png') })
     if (withHints) {
       await click(/KI-Demo/)
@@ -113,6 +122,7 @@ for (const [width, height] of [
     await text('für die Bilder')
     await click(/Warum alle Aufnahmen/)
     await resume('Genau die fehlende Aufnahme')
+    await expect(page.getByRole('img', { name: 'Funkboje' })).toBeVisible()
     await expect(page.locator('.pad')).toHaveCount(0)
     await primary(/Speicher aufteilen/)
     await text('Wie viele Plätze')
@@ -174,7 +184,9 @@ for (const [width, height] of [
     await click(/12:48/)
     await text('anderer Rhythmus')
     await click(/09:12/)
-    await resume('Ein Narwal')
+    await resume('Narwale!')
+    await text('Vergleichsfoto · Nordkanada')
+    await page.locator('figure img').evaluate((img) => img.decode())
     await checkMax('max-discovery')
     await page.screenshot({ path: testInfo.outputPath('discovery.png') })
     await primary(/Ins Forschungsbuch/)
@@ -182,6 +194,7 @@ for (const [width, height] of [
     await text('Vergleiche')
     await click(/09:12/)
     await resume('Basiskarte 01')
+    await text('Dr. Kristin Laidre')
     await click('Einstellungen')
     await expect(page.locator('dialog')).toContainText('1 Entdeckung')
     await expect(page.locator('dialog')).toContainText(
