@@ -53,3 +53,5 @@ Jede der drei Rechenfragen hat eine eigene bildschirmfüllende Kulisse. Beide Za
 Die Sprechblase bleibt nahe an der Figur. Auch bei einer falschen Antwort oder geöffneter Hilfe müssen auf dem Tablet alle Tasten erreichbar bleiben, ohne dass sich Sprechblase und Eingabe überdecken.
 
 Die Hauptaktion ist auf dem Tablet mindestens 72 CSS-Pixel hoch, auf dem Smartphone mindestens 64. Bei der Auswahl von Zahlen oder Uhrzeiten darf keine Antwort als nächster Schritt hervorgehoben werden.
+
+Beim Betreten des Decks lauscht Max. Bei der Übertragung und der Speicherfrage benutzt er sein Tablet. Beim Sortieren hört er konzentriert zu. Beim Bildabruf und im Archiv schaut er auf einen Monitor. Erst das passende Kamerabild löst seinen Jubel aus. Nora übernimmt weiterhin die Hilfen.

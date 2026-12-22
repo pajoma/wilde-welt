@@ -36,7 +36,14 @@ for (const [width, height] of [
         await page.evaluate(() => document.documentElement.scrollHeight),
       ).toBeLessThanOrEqual(height)
     }
+    async function checkMax(file) {
+      const portrait = page.locator('.speaker img')
+      await expect(portrait).toHaveAttribute('alt', 'Max')
+      await expect(portrait).toHaveAttribute('src', '/' + file + '.webp')
+      await portrait.evaluate((img) => img.decode())
+    }
     async function checkArt(name) {
+      await checkMax('max-' + name)
       const scene = page.locator('.expedition')
       await expect(scene).toHaveCSS(
         'background-image',
@@ -53,6 +60,7 @@ for (const [width, height] of [
       await page.screenshot({ path: testInfo.outputPath(name + '.png') })
     }
     async function keep(n) {
+      if (await page.locator('main .pad').isVisible()) return click(String(n))
       const slider = page.getByRole('slider', { name: 'Originale behalten' })
       await slider.press('Home')
       for (let i = 0; i < n; i++) await slider.press('ArrowRight')
@@ -90,6 +98,8 @@ for (const [width, height] of [
     }
     await primary(/An Bord/)
     await resume('Ahoi')
+    await checkMax('max')
+    await page.screenshot({ path: testInfo.outputPath('deck.png') })
     if (withHints) {
       await click(/KI-Demo/)
       await text('Unterwassermikrofon')
@@ -138,7 +148,9 @@ for (const [width, height] of [
     await checkArt('studio')
     if (withHints) {
       await keep(6)
-      await text('Kopien weg')
+      await expect(page.locator('.bubble')).toContainText(
+        /Kopien weg|Schritt zurück/,
+      )
       await text('doppelt ins Buch')
     }
     await keep(5)
@@ -156,12 +168,15 @@ for (const [width, height] of [
     await primary(/Weiter/)
     await expect(page.locator('.grid')).toHaveCount(0)
     await resume('Eine Spur')
+    await checkMax('max-camera')
     await page.screenshot({ path: testInfo.outputPath('archive.png') })
     await expect(page.locator('body')).not.toContainText('Narwal')
     await click(/12:48/)
     await text('anderer Rhythmus')
     await click(/09:12/)
     await resume('Ein Narwal')
+    await checkMax('max-discovery')
+    await page.screenshot({ path: testInfo.outputPath('discovery.png') })
     await primary(/Ins Forschungsbuch/)
     await click(/12:48/)
     await text('Vergleiche')

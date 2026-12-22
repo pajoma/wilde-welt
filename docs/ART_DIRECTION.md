@@ -36,3 +36,5 @@ Die nächste Aktion bekommt eine große orange Taste mit dunkelblauer Schrift, h
 Im lokalen Feedbackmodus öffnet eine Taste am Bildschirmrand eine Seitenleiste. Die Szene bleibt im Hintergrund erhalten. Eine Aufnahme der Szene erscheint zuerst als Vorschau. Änderungen sind vor dem Übernehmen als alter und neuer Text sichtbar.
 
 Der Feedbackchat teilt sich die Breite mit dem Spiel. Die gesamte Szene weicht nach links aus. Auf schmalen Geräten wechselt die Ansicht vollständig zum Chat. Beim Schließen bleibt der Spielstand erhalten.
+
+Die fünf Max-Porträts wurden mit ImageGen aus der bisherigen gemalten Spielfigur entwickelt. Die Deckpose dient als Vorlage für die vier weiteren Ausschnitte. Sie teilen sich Haarfarbe, Kleidung und Proportionen. Die Projektlizenz gilt im Umfang der verfügbaren Rechte.

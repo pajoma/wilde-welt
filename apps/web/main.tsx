@@ -280,7 +280,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
         {scene === 'transfer' && (
           <>
             <h1>Wann hat es geklopft?</h1>
-            <Speech>
+            <Speech pose="buoy">
               <p>
                 Auf der Boje steht bei jeder Aufnahme die Uhrzeit. Lade die
                 Aufnahmen auf den Bordcomputer. Dort können wir das Klopfen
@@ -309,7 +309,10 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
             <h1>
               {['Platz schaffen', 'Kopien aussortieren', 'Bilder suchen'][step]}
             </h1>
-            <Speech nora={Boolean(!solved && (hint || missed || guided))}>
+            <Speech
+              pose={step === 0 ? 'buoy' : step === 1 ? 'studio' : 'camera'}
+              nora={Boolean(!solved && (hint || missed || guided))}
+            >
               {!solved && (
                 <p>{missed || hint ? reminders[step] : questions[step]}</p>
               )}
@@ -515,7 +518,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
         {scene === 'time' && (
           <>
             <h1>Eine Spur im Eis</h1>
-            <Speech>
+            <Speech pose="camera">
               <p>
                 {message ||
                   'Welche Aufnahme klingt wie unser Signal? Tippe auf die passende Uhrzeit.'}
@@ -575,7 +578,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                   einmal. Wie viele Tiere es sind, wissen wir noch nicht.
                 </p>
               ) : (
-                <Speech>
+                <Speech pose="discovery">
                   <p>
                     Siehst du den langen Stoßzahn? Da schwimmt ein Narwal! Ob er
                     das Klopfen gemacht hat, wissen wir noch nicht.

@@ -65,3 +65,7 @@ Den nächsten Schritt je Szene kennzeichnen und die Tastengröße beim Start, am
 ### Lokales Feedback für m1
 
 Die Vorschau nur auf dem lokalen Gerät ohne Schlüsseleingabe aktivieren, den Kontext auf Spieldaten ohne Namen begrenzen, Codex-Vorschläge vor dem Anwenden anzeigen und die Isolation vom Produktionsbuild prüfen.
+
+### Max in der Expedition
+
+Die fünf Posen den Szenen zuordnen und beim Offline-Durchlauf Bildwechsel, Neuladen und Übergaben an Nora prüfen.

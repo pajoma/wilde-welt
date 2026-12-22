@@ -1,17 +1,27 @@
 import type { ReactNode } from 'react'
 
+const portraits = {
+  deck: '/max.webp',
+  buoy: '/max-buoy.webp',
+  studio: '/max-studio.webp',
+  camera: '/max-camera.webp',
+  discovery: '/max-discovery.webp',
+}
+
 export function Speech({
   nora = false,
+  pose = 'deck',
   children,
 }: {
   nora?: boolean
+  pose?: keyof typeof portraits
   children: ReactNode
 }) {
   const name = nora ? 'Dr. Nora' : 'Max'
   return (
     <div className="conversation">
       <div className="speaker">
-        <img src={nora ? '/nora.webp' : '/max.webp'} alt={name} />
+        <img src={nora ? '/nora.webp' : portraits[pose]} alt={name} />
       </div>
       <div className="bubble" aria-live="polite">
         <small>
