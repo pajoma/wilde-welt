@@ -59,3 +59,9 @@ Beim Betreten des Decks lauscht Max. Bei der Übertragung und der Speicherfrage 
 ## Sachbilder
 
 Die technischen Zeichnungen zeigen das Unterwassermikrofon, die Funkboje, den Bordcomputer, den Kopfhörer und die Eiskamera. Sie geben keine Rechenergebnisse vor. Das Foto erscheint erst nach der Wahl des richtigen Zeitstempels. Die Bildbeschreibung des [Originals](https://commons.wikimedia.org/wiki/File:Pod_Monodon_monoceros.jpg) nennt eine Gruppe Narwale. Laut Metadaten entstand das Bild im August 2005 in Nordkanada. Geprüft am 22.12.2026. Die Uhrzeit der Aufnahme im Spiel gehört nicht zum Foto.
+
+### Sprache für den ersten Lesestart
+
+Max nennt das Ziel. Dann stellt er eine kurze Frage. Ein Satz erklärt jeweils nur einen Schritt. Die Boje merkt sich die Uhrzeit, damit das Kind das passende Bild finden kann. Eine Kopie ist dieselbe Aufnahme noch einmal.
+
+Im Spieltest beide Zahlenfolgen prüfen. Nach einem Fehler zeigt Nora zuerst, was fehlt oder übrig bleibt. Dann nennt sie den nächsten Rechenschritt. Prüfen, ob das Kind sagen kann, warum jede Aufnahme einen Platz braucht.

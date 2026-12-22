@@ -88,30 +88,31 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
     })
   }
   const reset = { errors: 0, solved: false, hint: false, selected: [] }
+  const copies = right === 1 ? '1 Kopie' : right + ' Kopien'
   const questions = [
-    `Die Boje hat morgens ${left} Aufnahmen gemacht und abends ${right}. Jede Aufnahme braucht einen Platz auf dem Bordcomputer. Den Rest lassen wir für die Bilder frei. Wie viele Plätze brauchst du für die Aufnahmen?`,
-    `Wir wollen jeden Moment nur einmal ins Buch eintragen. Im Archiv ${right === 1 ? 'ist' : 'sind'} ${right === 1 ? 'eine Kopie' : right + ' Kopien'}. Wie viele der ${left} Dateien sind Originale?`,
-    `Was schwamm beim Klopfen unter dem Eis? Zu ${right} der ${left} Aufnahmen haben wir schon Bilder. Wie viele Bilder fehlen noch?`,
+    `Die Boje hat morgens ${left} Aufnahmen gemacht. Abends kamen ${right} dazu. Jede braucht einen Platz. Wie viele Plätze brauchst du?`,
+    `Wir haben ${left} Aufnahmen. Manche hören wir doppelt. Das sind Kopien. Nimm ${copies} weg. Wie viele Aufnahmen bleiben übrig?`,
+    `Wir brauchen für jede Aufnahme ein Bild. Wir haben ${left} Aufnahmen und schon ${right} Bilder. Wie viele Bilder fehlen noch?`,
   ]
   const reminders = [
-    `Morgens ${left} Aufnahmen, abends ${right}. Wie viele Plätze brauchst du?`,
-    `${left} Dateien, davon ${right === 1 ? 'eine Kopie' : right + ' Kopien'}. Wie viele sind Originale?`,
-    `Zu ${right} von ${left} Aufnahmen haben wir schon Bilder. Wie viele fehlen?`,
+    `Morgens ${left} Aufnahmen, abends ${right}. Wie viele sind es zusammen?`,
+    `${left} Aufnahmen. Davon ${copies}. Wie viele bleiben übrig?`,
+    `Wir brauchen ${left} Bilder. ${right} sind schon da. Wie viele fehlen?`,
   ]
   const strategies = [
-    'Starte bei der Zahl vom Morgen. Zähle die vom Abend dazu.',
-    'Lass die Kopien weg. Ziehe sie von allen Dateien ab.',
-    'Zu manchen Aufnahmen gibt es schon Bilder. Ziehe diese Zahl von allen Aufnahmen ab.',
+    `Fang bei ${left} an. Zähle ${right} weiter.`,
+    `Fang bei ${left} an. Geh für jede Kopie einen Schritt zurück.`,
+    `Zähle von ${right} bis ${left} weiter. Wie viele Schritte sind es?`,
   ]
   const tips = [
-    'Beginne bei den blauen Dateien. Zähle die gelben dazu.',
-    'Lass die durchgestrichenen Kopien weg. Zähle die übrigen Dateien.',
-    'Lass die Häkchen weg. Zähle die Fragezeichen.',
+    'Zähle erst die blauen Kästchen. Zähle dann die gelben dazu.',
+    'Zähle nur die Kästchen ohne Kreuz.',
+    'Zähle die Fragezeichen.',
   ]
   const results = [
-    `Alle ${total} Aufnahmen sind an Bord! Jetzt können wir nach dem Klopfen suchen. Moment … Das klingt doch doppelt!`,
-    `${total} verschiedene Aufnahmen bleiben. Jetzt können wir jeder genau ein Bild der Eiskamera zuordnen.`,
-    `Es fehlten noch ${total} Bilder. Jetzt sind sie da! Finde das Klopfen, dann sehen wir das Bild von genau diesem Moment.`,
+    `Alle ${total} Aufnahmen sind da! Jetzt hören wir sie an. Halt! Das habe ich doch schon gehört!`,
+    `Noch ${total} Aufnahmen! Jetzt hören wir jede nur einmal. Jetzt suchen wir zu jeder Aufnahme ein Bild.`,
+    `Uns fehlten noch ${total} Bilder. Jetzt sind alle da! Wann hat es geklopft?`,
   ]
   const missed = errors > 0 && !solved && previous
   const delta = missed ? Math.abs(previous.answer - total) : 0
@@ -177,8 +178,8 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
             </h1>
             <Speech nora>
               <p>
-                Welches Tier schwimmt unter dem Eis? Max hat etwas klopfen
-                gehört. Er braucht dich am Funkgerät!
+                Wer schwimmt unter dem Eis? Max hört ein Klopfen. Findest du mit
+                ihm heraus, wer da ist?
               </p>
             </Speech>
             <button
@@ -186,7 +187,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
               className="primary"
               onClick={() => update({ scene: 'badge' })}
             >
-              Expedition starten →
+              Los geht’s →
             </button>
           </>
         )}
@@ -234,8 +235,8 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
               <p>
                 {message ||
                   (g.listening
-                    ? 'Hörst du das Klopfen? Die Kamera unter dem Eis macht ständig Bilder. Ich möchte sehen, wer da vorbeischwamm. Die Uhrzeit fehlt bei dieser Hörprobe!'
-                    : 'Da! Direkt unter dem Schiff. Ist das nur das Eis? Schalte das Mikrofon an.')}
+                    ? 'Hörst du das Klopfen? Die Kamera unter dem Eis macht Bilder. Welches Bild passt zum Klopfen? Uns fehlt die Uhrzeit!'
+                    : 'Da klopft etwas unter dem Schiff! Mach das Mikrofon an.')}
               </p>
             </Speech>
             <div className="instrument">
@@ -260,8 +261,8 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                   onClick={async () =>
                     say(
                       (await reply(true, 'deck', () => 'listen')) === 'listen'
-                        ? 'Mit einem Unterwassermikrofon hören wir ins Meer.'
-                        : 'Schau mit Max die Dateien an.',
+                        ? 'Ein Mikrofon hängt im Wasser. Damit hören wir die Geräusche im Meer.'
+                        : 'Hör dir mit Max die Aufnahmen an.',
                     )
                   }
                 >
@@ -285,24 +286,22 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
             <h1>Wann hat es geklopft?</h1>
             <Speech pose="buoy">
               <p>
-                Auf der Boje steht bei jeder Aufnahme die Uhrzeit. Lade die
-                Aufnahmen auf den Bordcomputer. Dort können wir das Klopfen
-                suchen und das Bild von genau dieser Uhrzeit ansehen.
+                Die Boje schwimmt im Meer. Sie nimmt die Geräusche auf und merkt
+                sich die Uhrzeit. So finden wir das Bild zum Klopfen.
               </p>
               <p>
-                Lass Platz für alle Aufnahmen! Passt eine nicht mehr auf den
-                Computer, bleibt sie auf der Boje. Genau die fehlende Aufnahme
-                könnte das Klopfen enthalten.
+                Hol alle Aufnahmen auf den Computer. Ist er voll, bleibt der
+                Rest auf der Boje. Vielleicht ist das Klopfen genau da!
               </p>
             </Speech>
             <div className="instrument">
-              <Equipment kind="buoy">Boje → Bordcomputer</Equipment>
+              <Equipment kind="buoy">Boje → Computer</Equipment>
               <button
                 type="button"
                 className="primary"
                 onClick={() => update({ scene: 'task' })}
               >
-                Speicher aufteilen →
+                Platz schaffen →
               </button>
             </div>
           </>
@@ -310,7 +309,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
         {scene === 'task' && (
           <>
             <h1>
-              {['Platz schaffen', 'Kopien aussortieren', 'Bilder suchen'][step]}
+              {['Platz schaffen', 'Was bleibt übrig?', 'Bilder suchen'][step]}
             </h1>
             <Speech
               pose={step === 0 ? 'buoy' : step === 1 ? 'studio' : 'camera'}
@@ -327,7 +326,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                   </p>
                 ) : guided ? (
                   <p>
-                    Gehen wir es zusammen durch. {tips[step]}{' '}
+                    Wir zählen zusammen. {tips[step]}{' '}
                     <b>
                       {left} {step ? '−' : '+'} {right} = {total}
                     </b>
@@ -356,9 +355,9 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
               >
                 {
                   [
-                    'Speicher · Plätze reservieren',
-                    'Tonarchiv · Originale behalten',
-                    'Funkgerät · Bilder anfordern',
+                    'Plätze auf dem Computer',
+                    'Wie viele Aufnahmen bleiben übrig?',
+                    'Fehlende Bilder',
                   ][step]
                 }
               </Equipment>
@@ -408,7 +407,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                         type="button"
                         key={i}
                         className={style + feedback}
-                        aria-label={'Datei ' + (i + 1)}
+                        aria-label={'Kästchen ' + (i + 1)}
                         aria-pressed={marked}
                         onClick={() =>
                           update({
@@ -441,13 +440,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                   }
                 >
                   Weiter ·{' '}
-                  {
-                    [
-                      'Archiv öffnen',
-                      'Kamera verbinden',
-                      'Signale vergleichen',
-                    ][step]
-                  }{' '}
+                  {['Aufnahmen prüfen', 'Bilder holen', 'Klopfen hören'][step]}{' '}
                   →
                 </button>
               ) : guided ? (
@@ -456,17 +449,17 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                   className="primary"
                   onClick={() => submit(total)}
                 >
-                  Mit Nora abschließen →
+                  Mit Nora weiter →
                 </button>
               ) : model ? (
                 <>
-                  <p>Tippe jede passende Datei einmal an.</p>
+                  <p>Tippe auf die Kästchen, die du zählst.</p>
                   <button
                     type="button"
                     className="primary"
                     onClick={() => submit(selected.length)}
                   >
-                    Auswahl prüfen ({selected.length})
+                    Prüfen ({selected.length})
                   </button>
                 </>
               ) : step === 1 ? (
@@ -476,7 +469,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                     type="range"
                     min="0"
                     max="10"
-                    aria-label="Originale behalten"
+                    aria-label="Aufnahmen behalten"
                     value={dial}
                     onChange={(e) => setDial(e.target.valueAsNumber)}
                   />
@@ -485,7 +478,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                     className="primary"
                     onClick={() => submit(dial)}
                   >
-                    Originale sichern
+                    Aufnahmen behalten
                   </button>
                   <button
                     type="button"
@@ -528,12 +521,12 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
             <Speech pose="camera">
               <p>
                 {message ||
-                  'Welche Aufnahme klingt wie unser Signal? Tippe auf die passende Uhrzeit.'}
+                  'Wo klingt das Klopfen gleich? Hör genau hin. Tippe auf die Uhrzeit.'}
               </p>
             </Speech>
             <div className="instrument archive">
               <button type="button" onClick={() => playSound(g.volume, target)}>
-                ▶ Unser Signal
+                ▶ Unser Klopfen
               </button>
               <Signal pattern={target} />
               {['09:12', '12:48', '15:30'].slice(0, total).map((time, i) => (
@@ -552,7 +545,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                       i === target
                         ? update({ time, scene: 'photo' })
                         : say(
-                            'Das ist ein anderer Rhythmus. Achte auf die Pausen. Hör noch einmal hin.',
+                            'Das klingt anders. Hör noch mal hin. Wann macht das Klopfen Pause?',
                           )
                     }
                   >
@@ -579,22 +572,22 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
             <section>
               {book && (
                 <small>
-                  {g.symbol} {g.name} · Basiskarte 01
+                  {g.symbol} {g.name} · Seite 1
                 </small>
               )}
               <h1>{book ? 'Narwal' : 'Narwale!'}</h1>
               {book ? (
                 <p>
                   Spitzbergen · {g.time} Uhr im Spiel. Du hast die Kopie
-                  erkannt. So zählen wir jede Aufnahme nur einmal. Wie viele
-                  Tiere bei uns waren, wissen wir noch nicht.
+                  gefunden! Jetzt steht die Aufnahme nur einmal im Buch. Wie
+                  viele Tiere da waren, wissen wir noch nicht.
                 </p>
               ) : (
                 <Speech pose="discovery">
                   <p>
-                    Um {g.time} Uhr hat unsere Kamera einen Narwal entdeckt! Auf
-                    diesem Foto aus Kanada siehst du links einen Stoßzahn. Ob
-                    das Klopfen von einem Narwal kam, wissen wir noch nicht.
+                    Um {g.time} Uhr war ein Narwal vor der Kamera! Hier siehst
+                    du Narwale in Kanada. Siehst du links den langen Zahn? Ob
+                    ein Narwal geklopft hat, wissen wir noch nicht.
                   </p>
                 </Speech>
               )}
@@ -642,18 +635,14 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
             <Speech nora>
               <p>
                 {message ||
-                  `Ich möchte die Aufnahme nur einmal ins Buch eintragen. Das Original von ${g.time} ist schon da. Zeigst du mir die Kopie?`}
+                  `Die Aufnahme von ${g.time} Uhr steht schon im Buch. Welche hat die gleiche Uhrzeit? Das ist die Kopie.`}
               </p>
             </Speech>
             <div className="row">
               <button
                 type="button"
                 onClick={() =>
-                  say(
-                    'Vergleiche die Uhrzeit mit dem Original von ' +
-                      g.time +
-                      '.',
-                  )
+                  say('Schau noch mal. Im Buch steht ' + g.time + '.')
                 }
               >
                 ▥ {g.time === '12:48' ? '09:12' : '12:48'}
