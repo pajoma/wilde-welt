@@ -26,3 +26,7 @@ Arbeite vom Design über die Spezifikation und den Plan zur Implementierung. REA
 Lies bei Inhaltsarbeit skills/<name>/SKILL.md. Für neue Inhalte stehen create-animal, create-region, create-character, create-mission, create-exercise und generate-assets bereit. Für die fachliche Prüfung nutze verify-science, verify-pedagogy oder playtest.
 
 Schreibe bei Änderungen an der Lernlogik zuerst einen Test. Prüfe mit pnpm check und bei visuellen Änderungen mit pnpm e2e. Halte Bewertung und Belohnungen unabhängig vom Sprachmodell.
+
+## Vor der Weiterarbeit
+
+Lies [Übergabe](docs/handover.md) und die einschlägigen [Entscheidungen](docs/spec/decisions/README.md). Dauerhafte Vorgaben als BDR, UDR oder ADR mit fortlaufender Nummer je Kategorie und Status im Dateinamen festhalten. Bei Konflikten zwischen beschlossener Vorgabe und Umsetzung die Entscheidung des Menschen einholen.

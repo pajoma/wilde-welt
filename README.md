@@ -10,6 +10,8 @@ _Dein Abenteuer als Tierforscher_
 
 Für den Offline-Test zuerst `pnpm build` und dann `pnpm exec vite preview apps/web` starten. Die angezeigte lokale Adresse einmal online öffnen und die Installation des Service Workers abwarten. Danach im selben Browser offline neu laden. Die Entwicklungsvorschau hat keinen Offline-Cache. Der Spielstand liegt in IndexedDB. „Expedition neu starten“ im Zahnrad-Menü setzt die Reise zurück. Ausweis, Einstellungen, bisherige Versuche und Entdeckung bleiben erhalten. Für einen leeren Spielstand die Websitedaten dieser lokalen Adresse löschen.
 
+[Übergabe](docs/handover.md) · [Entscheidungen](docs/spec/decisions/README.md) · [Entwicklungstagebuch](docs/developer-diary.md) · [Änderungen](CHANGELOG.md)
+
 ## Lokal starten
 
 Node.js 22.18+ aus einer aktuellen LTS-Reihe und pnpm 10 verwenden. Im Projektstamm ausführen.

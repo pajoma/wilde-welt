@@ -2,16 +2,16 @@
 
 **Ziel** Eine unbekannte Aufnahme mit der passenden Beobachtung verbinden. Die Aufnahmen sind fiktive Spieldaten. Ihre Anzahl verrät weder Art noch Anzahl der Tiere.
 
-| Schritt | Erste Runde | Zweite Runde |
-| --- | --- | --- |
-| Aufnahmen auf den Computer holen | 4 + 3 = 7 Plätze | 5 + 3 = 8 Plätze |
-| Kopien wegnehmen | 7 − 2 = 5 Aufnahmen | 8 − 1 = 7 Aufnahmen |
-| Fehlende Bilder finden | 5 − 3 = 2 Bilder | 7 − 4 = 3 Bilder |
-| Klopfen wiedererkennen | 09:12 Uhr | 12:48 Uhr |
+| Schritt                          | Erste Runde         | Zweite Runde        |
+| -------------------------------- | ------------------- | ------------------- |
+| Aufnahmen auf den Computer holen | 4 + 3 = 7 Plätze    | 5 + 3 = 8 Plätze    |
+| Kopien wegnehmen                 | 7 − 2 = 5 Aufnahmen | 8 − 1 = 7 Aufnahmen |
+| Fehlende Bilder finden           | 5 − 3 = 2 Bilder    | 7 − 4 = 3 Bilder    |
+| Klopfen wiedererkennen           | 09:12 Uhr           | 12:48 Uhr           |
 
 Nach der richtigen Uhrzeit erscheint das Vergleichsfoto. Im Forschungsbuch zeigt das Kind die Kopie anhand derselben Uhrzeit. Beide Runden zählen zusammen als eine Entdeckung. „Neue Aufnahmen“ wechselt zwischen den beiden Zahlenfolgen.
 
-Nach dem ersten Fehler erklärt Nora die Folge und gibt einen Rechentipp. Nach dem zweiten wählt das Kind einzelne Kästchen aus. Nach dem dritten zeigt Nora die Rechnung und geht mit dem Kind weiter. Das Spiel erfasst gelöste Aufgaben mit Hilfe getrennt. Ein Expertenstatus ist erst für später vorgesehen.
+Alle drei Rechenfragen verwenden denselben Zahlenblock. Nach dem ersten Fehler erklärt Nora die Folge und gibt einen Rechentipp. Nach dem zweiten wählt das Kind einzelne Kästchen aus. Nach dem dritten zeigt Nora die Rechnung und geht mit dem Kind weiter. Das Spiel erfasst gelöste Aufgaben mit Hilfe getrennt. Ein Expertenstatus ist erst für später vorgesehen.
 
 ## Abnahme vor dem Spieltest
 
