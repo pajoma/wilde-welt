@@ -2,16 +2,16 @@
 
 **Ziel** Eine unbekannte Aufnahme mit der passenden Beobachtung verbinden. Die Aufnahmen sind fiktive Spieldaten. Ihre Anzahl verrät weder Art noch Anzahl der Tiere.
 
-| Zustand     | Auftrag von Max                                                                  | Sichtbare Folge                                                                                         |
-| ----------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Ankunft     | „Da ist ein Geräusch unter dem Eis. Holst du die Aufnahmen auf mein Gerät?“      | Klemmbrett öffnet sich                                                                                  |
-| Import      | „Am Morgen gab es 4 Aufnahmen, am Abend noch 3. Wie viele Plätze brauchen wir?“  | Bei 7 passt jede Datei in ein Fach                                                                      |
-| Bereinigung | „2 der 7 Dateien sind Kopien. Wie viele verschiedene Aufnahmen bleiben?“         | 5 Originale liegen bereit                                                                               |
-| Abgleich    | „Zu 3 der 5 Aufnahmen haben wir schon Bilder. Wie viele müssen wir noch suchen?“ | 2 offene Bildpaare werden markiert                                                                      |
-| Begegnung   | Zeitstempel antippen und Bild ansehen                                            | Max identifiziert den Narwal auf dem Bild. Eine ruhige Beobachtung folgt                                |
-| Eintrag     | „Weshalb haben wir die Kopien weggelegt?“                                        | Nora zeigt eine doppelte Datei. Das Kind erklärt durch Vormachen und erhält Basiskarte und offene Frage |
+| Schritt | Erste Runde | Zweite Runde |
+| --- | --- | --- |
+| Aufnahmen auf den Computer holen | 4 + 3 = 7 Plätze | 5 + 3 = 8 Plätze |
+| Kopien wegnehmen | 7 − 2 = 5 Aufnahmen | 8 − 1 = 7 Aufnahmen |
+| Fehlende Bilder finden | 5 − 3 = 2 Bilder | 7 − 4 = 3 Bilder |
+| Klopfen wiedererkennen | 09:12 Uhr | 12:48 Uhr |
 
-Bei zu wenigen Plätzen bleibt eine Datei oder ein Stapel übrig. Bei zu vielen bleiben Fächer leer. Nach dem zweiten Fehlversuch muss das Kind Dateien verschieben oder einzeln zuordnen. Nach dem dritten zeigt Nora die Schritte. Eine neue Variante mit anderen Werten prüft anschließend den Transfer. Nach jeder Hilfe darf die Geschichte weitergehen, aber der Expertenstatus erfordert eine unabhängige Lösung.
+Nach der richtigen Uhrzeit erscheint das Vergleichsfoto. Im Forschungsbuch zeigt das Kind die Kopie anhand derselben Uhrzeit. Beide Runden zählen zusammen als eine Entdeckung. „Neue Aufnahmen“ wechselt zwischen den beiden Zahlenfolgen.
+
+Nach dem ersten Fehler erklärt Nora die Folge und gibt einen Rechentipp. Nach dem zweiten wählt das Kind einzelne Kästchen aus. Nach dem dritten zeigt Nora die Rechnung und geht mit dem Kind weiter. Das Spiel erfasst gelöste Aufgaben mit Hilfe getrennt. Ein Expertenstatus ist erst für später vorgesehen.
 
 ## Abnahme vor dem Spieltest
 
@@ -26,7 +26,7 @@ Bei zu wenigen Plätzen bleibt eine Datei oder ein Stapel übrig. Bei zu vielen 
 `pnpm e2e` öffnet den Produktionsbuild in Chromium und schaltet das Netzwerk nach dem Laden des Service Workers ab. Beide Pfade prüfen Neuladen, Buchseite, die zweite Zahlenfolge 8, 7, 3 und eine einzige Entdeckung nach zwei Durchläufen.
 
 - 1180 × 820 · Ohne Gesprächsfreigabe 7, 5 und 2 eingeben. Die drei Schritte gelingen ohne Hilfe. Beim Eintrag zuerst die falsche Uhrzeit antippen und nach dem Hinweis die Kopie wählen.
-- 390 × 844, 1024 × 768 und 768 × 1024 · Textdemo aktivieren. Erst 6, dann 8 probieren. Eine Datei antippen und prüfen. Nora zeigt den Rechenweg. Danach jeweils einmal falsch antworten und korrigieren. Drei Lösungen mit Hilfe erscheinen im Elternbereich.
+- 390 × 844, 1024 × 768 und 768 × 1024 · Textdemo aktivieren. Erst 6, dann 8 probieren. Ein Kästchen antippen und prüfen. Nora zeigt den Rechenweg. Danach jeweils einmal falsch antworten und korrigieren. Drei Lösungen mit Hilfe erscheinen im Elternbereich.
 
 Die Uhrzeiten und Geräusche sind erfunden. Der gedrehte Stoßzahn eines männlichen Narwals kann laut [Norwegischem Polarinstitut](https://npolar.no/en/species/narwhal/) bis zu drei Meter lang werden (geprüft am 21.12.2026). Die Beobachtung im Spiel bezieht sich nur auf das Bild.
 
@@ -40,13 +40,13 @@ Vor dem ersten Versuch erscheinen nur die Angaben der Aufgabe. Ein gezielter Hin
 
 ## Warum das Team die Zahlen braucht
 
-Das Kind sucht das Klopfen in den Aufnahmen der Boje. Auf dem Bordgerät braucht jede Aufnahme einen Platz. Die Boje sendet zuerst die Morgenaufnahmen. Bei sechs Plätzen bleibt die letzte Abendaufnahme auf der Boje. Sie lässt sich erst nach dem erneuten Versuch an Bord anhören. Ein zusätzlicher Platz bleibt leer. Die Anzeige nennt den Ort der Dateien erst nach der Eingabe.
+Das Kind sucht das Klopfen in den Aufnahmen der Boje. Auf dem Bordgerät braucht jede Aufnahme einen Platz. Bei sechs Plätzen in der ersten Runde bleibt eine Aufnahme auf der Boje. Sie lässt sich erst nach dem erneuten Versuch an Bord anhören. Ein zusätzlicher Platz bleibt leer. Die Anzeige nennt den Ort der Dateien erst nach der Eingabe.
 
 Kopien würden denselben Moment zweimal ins Buch bringen. Eine fehlende Aufnahme könnte die Spur enthalten. Zu jeder verschiedenen Aufnahme soll es ein Kamerabild geben, damit die Mannschaft sieht, was zur selben Zeit unter dem Eis war.
 
 ## Die fehlende Uhrzeit
 
-Die Hörprobe verrät den Rhythmus, aber keine Uhrzeit. Das Kind fragt Max, welches Kamerabild dazu gehört. Auf der Boje liegen die vollständigen Aufnahmen mit Uhrzeiten. Erst am Bordcomputer kann das Team sie mit den Bildern vergleichen. Das Kind erlebt vor der ersten Rechnung, warum jede Aufnahme wichtig ist und warum auch die Bilder Platz brauchen. Die Erklärung lässt sich vor der ersten Eingabe erneut öffnen.
+Die Hörprobe verrät den Rhythmus, aber keine Uhrzeit. Das Kind fragt Max, welches Kamerabild dazu gehört. Auf der Boje liegen die vollständigen Aufnahmen mit Uhrzeiten. Erst am Bordcomputer kann das Team sie mit den Bildern vergleichen. Das Kind erlebt vor der ersten Rechnung, warum jede Aufnahme wichtig ist. Die Erklärung lässt sich vor der ersten Eingabe erneut öffnen.
 
 Jede der drei Rechenfragen hat eine eigene bildschirmfüllende Kulisse. Beide Zahlenfolgen verwenden dieselben Motive. Der Hintergrund bleibt bis zum nächsten Auftrag bestehen, auch bei Hilfen und Rückmeldungen. Auf dem Tablet bleiben die Eingaben im Hoch- und Querformat ohne Scrollen erreichbar.
 

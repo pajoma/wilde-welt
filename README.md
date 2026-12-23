@@ -4,9 +4,11 @@ _Dein Abenteuer als Tierforscher_
 
 „Ich habe sieben Aufnahmen, aber zwei sind Kopien. Wie viele müssen wir wirklich anhören?“ In Wilde Welt erleben Grundschulkinder auf Expeditionen, wofür sie Mathematik brauchen.
 
-**Stand auf m1 · spielbarer R0-Prototyp.** Du erstellst einen lokalen Ausweis, ordnest mit Max Aufnahmen und entdeckst ein Tier. Die drei Aufgaben bieten Hilfen und einen zweiten Datensatz. Im Zahnrad-Menü lässt sich eine simulierte Textfrage an Nora aktivieren. Es gibt keine Anmeldung und keine Verbindung zu einem KI-Dienst.
+**Stand auf m1 · spielbarer R0-Prototyp.** Du erstellst einen lokalen Ausweis, ordnest mit Max Aufnahmen und entdeckst ein Tier. Die drei Aufgaben bieten Hilfen und einen zweiten Datensatz. Im Zahnrad-Menü lässt sich eine simulierte Textfrage an Nora aktivieren. Das Kind braucht kein Konto. Die Textdemo läuft lokal. Der separate Entwicklerchat nutzt Codex.
 
-Für den Offline-Test zuerst `pnpm build` und dann `pnpm exec vite preview apps/web` starten. Die angezeigte lokale Adresse einmal online öffnen und die Installation des Service Workers abwarten. Danach im selben Browser offline neu laden. Die Entwicklungsvorschau hat keinen Offline-Cache. Der Spielstand liegt in IndexedDB. Zum Neustart alle Websitedaten dieser lokalen Adresse löschen.
+[Projektstand und nächste Schritte auf m1](docs/M1.md) · [Spielablauf und Abnahme](docs/ARCTIC.md)
+
+Für den Offline-Test zuerst `pnpm build` und dann `pnpm exec vite preview apps/web` starten. Die angezeigte lokale Adresse einmal online öffnen und die Installation des Service Workers abwarten. Danach im selben Browser offline neu laden. Die Entwicklungsvorschau hat keinen Offline-Cache. Der Spielstand liegt in IndexedDB. „Expedition neu starten“ im Zahnrad-Menü setzt die Reise zurück. Ausweis, Einstellungen, bisherige Versuche und Entdeckung bleiben erhalten. Für einen leeren Spielstand die Websitedaten dieser lokalen Adresse löschen.
 
 ## Lokal starten
 
