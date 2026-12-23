@@ -462,32 +462,6 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                     Prüfen ({selected.length})
                   </button>
                 </>
-              ) : step === 1 ? (
-                <div className="dial">
-                  <output>{dial}</output>
-                  <input
-                    type="range"
-                    min="0"
-                    max="10"
-                    aria-label="Aufnahmen behalten"
-                    value={dial}
-                    onChange={(e) => setDial(e.target.valueAsNumber)}
-                  />
-                  <button
-                    type="button"
-                    className="primary"
-                    onClick={() => submit(dial)}
-                  >
-                    Aufnahmen behalten
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Hilfe"
-                    onClick={() => update({ hint: true })}
-                  >
-                    ?
-                  </button>
-                </div>
               ) : (
                 <div className="pad">
                   {numbers.map((n) => (

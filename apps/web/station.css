@@ -62,12 +62,12 @@ a {
   font-weight: bold;
 }
 button {
-  border: 1px solid #123e5033;
-  background: #fff8e7;
+  border: 2px solid #a6dce1;
+  background: #f0fcff;
   font-weight: 750;
   cursor: pointer;
   padding: 6px 12px;
-  box-shadow: 0 3px #123e5044;
+  box-shadow: 0 3px 8px #123e501a;
 }
 dialog button {
   margin: 5px;
@@ -97,21 +97,48 @@ button[aria-pressed="true"] {
 main,
 dialog {
   margin: auto;
-  background:
-    repeating-linear-gradient(0deg, #bd995009 0 1px, transparent 1px 5px),
-    #fff8e7;
-  border-radius: 18px;
-  border: 1px solid #dabf8c;
-  box-shadow:
-    0 6px #ead6ac,
-    0 16px 42px #08263455;
-  outline: 1px dashed #bb965f99;
-  outline-offset: -10px;
+  background: linear-gradient(165deg, #ffffff, #e6f9fa);
+  border-radius: 36px;
+  border: 4px solid #91dce3;
+  box-shadow: 0 14px 36px #08263440;
+  outline: none;
   text-align: center;
   padding: 30px;
   width: min(458px, 100%);
   overflow-wrap: anywhere;
   color: inherit;
+}
+.scene-badge h1,
+dialog h2 {
+  font-family: ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  font-weight: 900;
+  color: #11617b;
+}
+.scene-badge small {
+  color: #36778a;
+  letter-spacing: 0.8px;
+}
+.scene-badge label,
+.scene-badge p {
+  font-weight: 700;
+}
+.scene-badge input:not([type="checkbox"]) {
+  border: 2px solid #9edce4;
+  border-radius: 24px;
+  background: white;
+}
+.scene-badge .row button {
+  width: 54px;
+  min-height: 54px;
+  padding: 4px;
+  border-radius: 19px;
+  font-size: 25px;
+  background: #fff;
+}
+.scene-badge .row button[aria-pressed="true"] {
+  background: #13788e;
+  border-color: #ffbf46;
+  box-shadow: 0 4px 12px #13788e33;
 }
 main.scene-station {
   margin-top: auto;
@@ -143,21 +170,19 @@ button.primary {
   min-height: 72px;
   margin: 12px 0 6px;
   padding: 12px 16px;
-  border: 3px solid #fff3c9;
-  border-radius: 20px;
+  border: 2px solid #ffad35;
+  border-radius: 36px;
   color: #092d3b;
-  background: linear-gradient(#ffbd43, #ff9528);
-  box-shadow:
-    0 5px #a4450d,
-    0 8px 14px #0625364d;
+  background: linear-gradient(160deg, #ffda63, #ff9e38);
+  box-shadow: 0 6px 16px #db781e38;
   font-size: clamp(21px, 2.2vw, 26px);
   font-weight: 850;
   line-height: 1.16;
   text-wrap: balance;
 }
 button.primary:active {
-  transform: translateY(3px);
-  box-shadow: 0 2px #a4450d;
+  transform: scale(0.97);
+  box-shadow: 0 2px 6px #db781e30;
 }
 button.primary:focus-visible {
   outline: 4px solid #0b8091;
