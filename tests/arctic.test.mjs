@@ -45,3 +45,26 @@ test('disabled and stalled providers', async () => {
   assert.equal(called, false)
   assert.equal(await reply(true, 'deck', () => new Promise(() => {})), 'local')
 })
+test('round data links changing numbers and questions to the curriculum', async () => {
+  const { wording } = await import('../packages/mission-engine/arctic.ts')
+  const { goals } = await import('../apps/web/practice.ts')
+  for (const round of [0, 1, 2]) {
+    const tasks = expedition(round)
+    for (const [index, task] of tasks.entries()) {
+      const text = wording(task, index)
+      assert.ok(goals.some((goal) => goal.id === text.goal))
+      assert.ok(text.question.includes(String(task.left)))
+      assert.ok(text.question.includes(String(task.right)))
+      assert.ok(
+        text.result.includes(
+          String(
+            [
+              [7, 5, 2],
+              [8, 7, 3],
+            ][round % 2][index],
+          ),
+        ),
+      )
+    }
+  }
+})

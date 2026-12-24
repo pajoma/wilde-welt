@@ -6,6 +6,8 @@ _Dein Abenteuer als Tierforscher_
 
 **Stand auf m1 · spielbarer R0-Prototyp.** Du erstellst einen lokalen Ausweis, ordnest mit Max Aufnahmen und entdeckst ein Tier. Die drei Aufgaben bieten Hilfen und einen zweiten Datensatz. Im Zahnrad-Menü lässt sich eine simulierte Textfrage an Nora aktivieren. Das Kind braucht kein Konto. Die Textdemo läuft lokal. Der separate Entwicklerchat nutzt Codex.
 
+**[Mathematik von Klasse 1 bis 4](docs/CURRICULUM.md)**. Über „Forscherfragen“ auf der Startseite oder im Buch übst du in 13 Phasen. Im Zahnrad-Menü lässt sich ein einzelnes Lernziel auswählen. Der [JSON-Katalog](content/curriculum.json) enthält 62 Ziele mit 248 Grundfragen und 5 522 zusätzlichen Zahlenvarianten. Drei Runden mit je zehn Fragen bilden eine Lernwoche. Der Lernpfad läuft offline.
+
 [Projektstand und nächste Schritte auf m1](docs/M1.md) · [Spielablauf und Abnahme](docs/ARCTIC.md)
 
 Für den Offline-Test zuerst `pnpm build` und dann `pnpm exec vite preview apps/web` starten. Die angezeigte lokale Adresse einmal online öffnen und die Installation des Service Workers abwarten. Danach im selben Browser offline neu laden. Die Entwicklungsvorschau hat keinen Offline-Cache. Der Spielstand liegt in IndexedDB. „Expedition neu starten“ im Zahnrad-Menü setzt die Reise zurück. Ausweis, Einstellungen, bisherige Versuche und Entdeckung bleiben erhalten. Für einen leeren Spielstand die Websitedaten dieser lokalen Adresse löschen.
@@ -41,12 +43,12 @@ Der eigene Chatverlauf liegt ohne Bilder in `.env.feedback.json` im Projektstamm
 
 ## Projekt lesen
 
-| Phase         | Dokumente                                                                                                                                                                                                                     |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Design        | [Vision](docs/VISION.md), [Spiel](docs/GAME_DESIGN.md), [Welt](docs/WORLD.md), [Team](docs/CHARACTERS.md), [Gestaltung](docs/ART_DIRECTION.md)                                                                                |
-| Spezifikation | [Erste Expedition](docs/ARCTIC.md), [Didaktik](docs/PEDAGOGY.md), [Lernsteuerung](docs/LEARNING_ENGINE.md), [KI](docs/AI.md), [Architektur](docs/ARCHITECTURE.md), [Inhalte](docs/CONTENT.md), [Datenschutz](docs/PRIVACY.md) |
-| Planung       | [Roadmap](docs/ROADMAP.md)                                                                                                                                                                                                    |
-| Umsetzung     | [Agent-Anleitung](AGENTS.md), [Skills](skills/)                                                                                                                                                                               |
+| Phase         | Dokumente                                                                                                                                                                                                                                                       |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Design        | [Vision](docs/VISION.md), [Spiel](docs/GAME_DESIGN.md), [Welt](docs/WORLD.md), [Team](docs/CHARACTERS.md), [Gestaltung](docs/ART_DIRECTION.md)                                                                                                                  |
+| Spezifikation | [Erste Expedition](docs/ARCTIC.md), [Curriculum](docs/CURRICULUM.md), [Didaktik](docs/PEDAGOGY.md), [Lernsteuerung](docs/LEARNING_ENGINE.md), [KI](docs/AI.md), [Architektur](docs/ARCHITECTURE.md), [Inhalte](docs/CONTENT.md), [Datenschutz](docs/PRIVACY.md) |
+| Planung       | [Roadmap](docs/ROADMAP.md)                                                                                                                                                                                                                                      |
+| Umsetzung     | [Agent-Anleitung](AGENTS.md), [Skills](skills/)                                                                                                                                                                                                                 |
 
 ## Lizenz
 

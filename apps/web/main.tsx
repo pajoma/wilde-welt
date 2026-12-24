@@ -3,12 +3,19 @@ import { createRoot } from 'react-dom/client'
 import { reply } from '../../packages/ai/index.ts'
 import { nextMode } from '../../packages/game-engine/index.ts'
 import { solve } from '../../packages/learning-engine/index.ts'
-import { attempt, expedition } from '../../packages/mission-engine/arctic.ts'
+import {
+  archive,
+  attempt,
+  expedition,
+  wording,
+} from '../../packages/mission-engine/arctic.ts'
 import { playSound, Signal, Speech } from './crew.tsx'
 import { Equipment } from './Equipment.tsx'
 import { consequence } from './feedback.ts'
 import { type Game, initial, persist } from './save.ts'
 import './station.css'
+import { PracticePanel } from './PracticePanel.tsx'
+import { type Practice, phases, startPractice } from './practice.ts'
 
 const DeveloperChat =
   import.meta.env.DEV && import.meta.env.MODE === 'feedback'
@@ -21,6 +28,7 @@ const symbols = ['★', '⚓', '☀', '❄']
 function App({ start, failed }: { start: Game; failed: boolean }) {
   const [g, set] = useState(start)
   const [warning, warn] = useState(failed)
+  const [focusGoal, chooseGoal] = useState(start.practice?.focus ?? '')
   const [dial, setDial] = useState(0)
   const [message, say] = useState('')
   const dialog = useRef<HTMLDialogElement>(null)
@@ -65,10 +73,14 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
     window.speechSynthesis?.cancel()
     panel.current?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
-  }, [scene, step, solved])
+  }, [scene, step, solved, g.practice?.id, g.practice?.solved])
   function read() {
     const voice = new SpeechSynthesisUtterance(
-      Array.from(panel.current?.querySelectorAll('h1,p,figcaption,a') ?? [])
+      Array.from(
+        panel.current?.querySelectorAll(
+          'h1,p:not(details:not([open]) p),figcaption,a,.choices button',
+        ) ?? [],
+      )
         .map((el) => el.textContent)
         .join('. '),
     )
@@ -87,38 +99,30 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
       selected: [],
     })
   }
+  function savePractice(practice: Practice) {
+    update({ scene: 'practice', practice })
+  }
+  function openPractice(focus?: string) {
+    const from =
+      scene === 'book'
+        ? 'book'
+        : scene === 'station'
+          ? 'station'
+          : (g.practice?.from ?? 'station')
+    dialog.current?.close()
+    savePractice(
+      focus === undefined && g.practice
+        ? { ...g.practice, from }
+        : startPractice(from, g.practice?.history, focus),
+    )
+  }
   const reset = { errors: 0, solved: false, hint: false, selected: [] }
-  const copies = right === 1 ? '1 Kopie' : right + ' Kopien'
-  const questions = [
-    `Die Boje hat morgens ${left} Aufnahmen gemacht. Abends kamen ${right} dazu. Jede braucht einen Platz. Wie viele Plätze brauchst du?`,
-    `Wir haben ${left} Aufnahmen. Manche hören wir doppelt. Das sind Kopien. Nimm ${copies} weg. Wie viele Aufnahmen bleiben übrig?`,
-    `Wir brauchen für jede Aufnahme ein Bild. Wir haben ${left} Aufnahmen und schon ${right} Bilder. Wie viele Bilder fehlen noch?`,
-  ]
-  const reminders = [
-    `Morgens ${left} Aufnahmen, abends ${right}. Wie viele sind es zusammen?`,
-    `${left} Aufnahmen. Davon ${copies}. Wie viele bleiben übrig?`,
-    `Wir brauchen ${left} Bilder. ${right} sind schon da. Wie viele fehlen?`,
-  ]
-  const strategies = [
-    `Fang bei ${left} an. Zähle ${right} weiter.`,
-    `Fang bei ${left} an. Geh für jede Kopie einen Schritt zurück.`,
-    `Zähle von ${right} bis ${left} weiter. Wie viele Schritte sind es?`,
-  ]
-  const tips = [
-    'Zähle erst die blauen Kästchen. Zähle dann die gelben dazu.',
-    'Zähle nur die Kästchen ohne Kreuz.',
-    'Zähle die Fragezeichen.',
-  ]
-  const results = [
-    `Alle ${total} Aufnahmen sind da! Jetzt hören wir sie an. Halt! Das habe ich doch schon gehört!`,
-    `Noch ${total} Aufnahmen! Jetzt hören wir jede nur einmal. Jetzt suchen wir zu jeder Aufnahme ein Bild.`,
-    `Uns fehlten noch ${total} Bilder. Jetzt sind alle da! Wann hat es geklopft?`,
-  ]
+  const words = wording(task, step)
   const missed = errors > 0 && !solved && previous
   const delta = missed ? Math.abs(previous.answer - total) : 0
   const short = missed && missed.result === 'short'
   const showCount = missed && step === 0 ? previous.answer : 0
-  const target = g.round % 2
+  const { target, times } = archive(g.round)
   const showGrid = hint || model || guided || solved
   const limit = step ? left : total
   return (
@@ -126,9 +130,11 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
       className={
         home
           ? 'station'
-          : scene === 'task'
-            ? 'deck expedition task-' + step
-            : 'deck'
+          : scene === 'practice'
+            ? 'deck expedition task-1'
+            : scene === 'task'
+              ? 'deck expedition task-' + step
+              : 'deck'
       }
     >
       <header>
@@ -169,6 +175,14 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
           (book ? ' spread' : scene === 'badge' ? '' : ' stage')
         }
       >
+        {scene === 'practice' && g.practice && (
+          <PracticePanel
+            key={g.practice.id}
+            state={g.practice}
+            save={savePractice}
+            leave={() => update({ scene: g.practice?.from ?? 'station' })}
+          />
+        )}
         {scene === 'station' && (
           <>
             <small>✦ &nbsp; Spitzbergen · Expedition 01</small>
@@ -188,6 +202,9 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
               onClick={() => update({ scene: 'badge' })}
             >
               Los geht’s →
+            </button>
+            <button type="button" onClick={() => openPractice()}>
+              Forscherfragen
             </button>
           </>
         )}
@@ -316,17 +333,17 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
               nora={Boolean(!solved && (hint || missed || guided))}
             >
               {!solved && (
-                <p>{missed || hint ? reminders[step] : questions[step]}</p>
+                <p>{missed || hint ? words.reminder : words.question}</p>
               )}
               <div>
                 {solved ? (
                   <p>
                     {errors ? 'Du bist drangeblieben! ' : ''}
-                    {results[step]}
+                    {words.result}
                   </p>
                 ) : guided ? (
                   <p>
-                    Wir zählen zusammen. {tips[step]}{' '}
+                    Wir zählen zusammen. {words.tip}{' '}
                     <b>
                       {left} {step ? '−' : '+'} {right} = {total}
                     </b>
@@ -341,7 +358,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                       </p>
                     )}
                     {(hint || missed) && (
-                      <p>{showGrid ? tips[step] : strategies[step]}</p>
+                      <p>{showGrid ? words.tip : words.strategy}</p>
                     )}
                   </>
                 )}
@@ -503,7 +520,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                 ▶ Unser Klopfen
               </button>
               <Signal pattern={target} />
-              {['09:12', '12:48', '15:30'].slice(0, total).map((time, i) => (
+              {times.slice(0, total).map((time, i) => (
                 <div className="record" key={time}>
                   <button
                     type="button"
@@ -590,6 +607,9 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                   >
                     Neue Aufnahmen →
                   </button>
+                  <button type="button" onClick={() => openPractice()}>
+                    Forscherfragen
+                  </button>
                 </>
               ) : (
                 <button
@@ -619,7 +639,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
                   say('Schau noch mal. Im Buch steht ' + g.time + '.')
                 }
               >
-                ▥ {g.time === '12:48' ? '09:12' : '12:48'}
+                ▥ {times[1 - target]}
               </button>
               <button
                 type="button"
@@ -659,6 +679,36 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
           />
         </label>
         <p>Elternbereich · nur auf diesem Gerät</p>
+        {(scene === 'station' || scene === 'book' || scene === 'practice') && (
+          <>
+            <p>
+              Forscherfragen mit Hilfe ·{' '}
+              {g.practice?.history.filter((event) => event.assisted).length ??
+                0}
+            </p>
+            <label>
+              Lernziel für Forscherfragen
+              <select
+                value={focusGoal}
+                onChange={(event) => chooseGoal(event.target.value)}
+              >
+                <option value="">Automatischer Lernpfad</option>
+                {phases.map((phase) => (
+                  <optgroup key={phase.id} label={phase.title}>
+                    {phase.goals.map((goal) => (
+                      <option key={goal.id} value={goal.id}>
+                        {goal.title}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+            </label>
+            <button type="button" onClick={() => openPractice(focusGoal)}>
+              Forscherfragen starten
+            </button>
+          </>
+        )}
         <label>
           <input
             type="checkbox"
@@ -681,7 +731,7 @@ function App({ start, failed }: { start: Game; failed: boolean }) {
         >
           Schließen
         </button>
-        {scene !== 'station' && (
+        {scene !== 'station' && scene !== 'practice' && (
           <button
             type="button"
             onClick={() => {

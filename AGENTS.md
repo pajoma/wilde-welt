@@ -15,6 +15,10 @@ Die Mathelernapp begleitet tierbegeisterte Grundschulkinder auf einer Forschungs
 
 Als Hilfe kann das Kind auf einer Karte die 7 besuchten Nester abhaken. Nach der Lösung leuchten die 5 übrigen Nester auf. Das Kind wählt das nächste Ziel.
 
+## Forscherfragen
+
+Lernziele und Spielarten stehen im [Curriculum](docs/CURRICULUM.md). Beachte den [JSON-Vertrag](docs/CONTENT.md) und die [Lernsteuerung](docs/LEARNING_ENGINE.md). Halte Kennungen für gespeicherte Spielstände stabil. Prüfe neue Aufgaben mit Zahleneingabe oder gleichwertigen Antworten zum Antippen. Vermeide Ziehgesten und Zeitdruck.
+
 ## Missionen prüfen
 
 Teste jede geänderte Mission mit einer richtigen und einer falschen Antwort. Prüfe dabei Rechnung, Hilfestellung und Auflösung. Kann das Kind anschließend in eigenen Worten sagen, wofür es das Ergebnis gebraucht hat?

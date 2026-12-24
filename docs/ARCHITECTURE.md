@@ -2,15 +2,15 @@
 
 Akzeptierter Entwurf. Die PWA muss ohne Server rechnen können. React und Vite bilden die Oberfläche, PixiJS und Motion folgen mit der illustrierten Spielwelt. UI-Komponenten erhalten nur freigegebene Szenendaten. Die API unter Node.js kapselt Anbieter und spätere privilegierte Vorgänge.
 
-| Paket           | Verantwortung                                       |
-| --------------- | --------------------------------------------------- |
-| shared          | gemeinsame Werttypen                                |
-| learning-engine | gültige Rechnung, Lösung und später Kompetenzmodell |
-| mission-engine  | geprüfte Aufgabenfolgen und narrative Konsequenzen  |
-| game-engine     | Szenenwechsel und Entdeckungen                      |
-| ai              | Auswahlschnittstelle und lokaler Rückfall           |
-| content-schema  | prüfbare Inhaltsverträge                            |
-| ui              | zugängliche Bedienelemente                          |
+| Paket           | Verantwortung                                           |
+| --------------- | ------------------------------------------------------- |
+| shared          | gemeinsame Werttypen                                    |
+| learning-engine | Rechnung, Lösung, Aufgabenauswahl und Rundenfortschritt |
+| mission-engine  | geprüfte Aufgabenfolgen und narrative Konsequenzen      |
+| game-engine     | Szenenwechsel und Entdeckungen                          |
+| ai              | Auswahlschnittstelle und lokaler Rückfall               |
+| content-schema  | prüfbare Inhaltsverträge                                |
+| ui              | zugängliche Bedienelemente                              |
 
 In R0 persistiert IndexedDB Szenenstand und Ereignisse atomar. Ein Service Worker hält freigegebene Inhalte je Version zusammen. R1 synchronisiert eine Warteschlange anhand stabiler Ereignis-IDs. Der Server bestätigt einzeln, doppelte Eingänge bleiben wirkungslos. Fortschritt aus bestätigten Ereignissen neu ableiten. Konflikte zwischen Geräten dürfen keine Entdeckung löschen.
 

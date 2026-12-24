@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "rounds": [
+    {
+      "load": {
+        "id": "arctic-import",
+        "operation": "add",
+        "left": 4,
+        "right": 3
+      },
+      "copies": 2,
+      "images": 3,
+      "target": 0
+    },
+    {
+      "load": {
+        "id": "arctic-import",
+        "operation": "add",
+        "left": 5,
+        "right": 3
+      },
+      "copies": 1,
+      "images": 4,
+      "target": 1
+    }
+  ],
+  "times": ["09:12", "12:48", "15:30"],
+  "steps": [
+    {
+      "goal": "add-ten",
+      "question": "Die Boje hat morgens {left} Aufnahmen gemacht. Abends kamen {right} dazu. Jede braucht einen Platz. Wie viele Plätze brauchst du?",
+      "reminder": "Morgens {left} Aufnahmen, abends {right}. Wie viele sind es zusammen?",
+      "strategy": "Fang bei {left} an. Zähle {right} weiter.",
+      "tip": "Zähle erst die blauen Kästchen. Zähle dann die gelben dazu.",
+      "result": "Alle {total} Aufnahmen sind da! Jetzt hören wir sie an. Halt! Das habe ich doch schon gehört!"
+    },
+    {
+      "goal": "subtract-ten",
+      "id": "sort",
+      "operation": "subtract",
+      "question": "Wir haben {left} Aufnahmen. Manche hören wir doppelt. Das sind Kopien. Nimm {copies} weg. Wie viele Aufnahmen bleiben übrig?",
+      "reminder": "{left} Aufnahmen. Davon {copies}. Wie viele bleiben übrig?",
+      "strategy": "Fang bei {left} an. Geh für jede Kopie einen Schritt zurück.",
+      "tip": "Zähle nur die Kästchen ohne Kreuz.",
+      "result": "Noch {total} Aufnahmen! Jetzt hören wir jede nur einmal. Jetzt suchen wir zu jeder Aufnahme ein Bild."
+    },
+    {
+      "goal": "missing",
+      "id": "match",
+      "operation": "subtract",
+      "question": "Wir brauchen für jede Aufnahme ein Bild. Wir haben {left} Aufnahmen und schon {right} Bilder. Wie viele Bilder fehlen noch?",
+      "reminder": "Wir brauchen {left} Bilder. {right} sind schon da. Wie viele fehlen?",
+      "strategy": "Zähle von {right} bis {left} weiter. Wie viele Schritte sind es?",
+      "tip": "Zähle die Fragezeichen.",
+      "result": "Uns fehlten noch {total} Bilder. Jetzt sind alle da! Wann hat es geklopft?"
+    }
+  ]
+}

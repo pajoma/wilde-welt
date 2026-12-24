@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import sample from '../content/missions/import.json' with { type: 'json' }
+import arctic from '../content/missions/arctic.json' with { type: 'json' }
 import { choose } from '../packages/ai/index.ts'
 import { parseTask } from '../packages/content-schema/index.ts'
 import { nextMode } from '../packages/game-engine/index.ts'
@@ -8,13 +8,15 @@ import { solve } from '../packages/learning-engine/index.ts'
 import { check } from '../packages/mission-engine/index.ts'
 
 test('import requires seven slots', () => {
-  const task = parseTask(sample)
+  const task = parseTask(arctic.rounds[0].load)
   assert.equal(check(task, 6), 'short')
   assert.equal(check(task, 8), 'extra')
   assert.equal(check(task, 7), 'exact')
   assert.throws(() => check(task, 7.1))
-  assert.throws(() => parseTask({ ...sample, operation: 'multiply' }))
-  assert.throws(() => parseTask({ ...sample, left: -1 }))
+  assert.throws(() =>
+    parseTask({ ...arctic.rounds[0].load, operation: 'multiply' }),
+  )
+  assert.throws(() => parseTask({ ...arctic.rounds[0].load, left: -1 }))
 })
 
 test('all pairs in the first number range', () => {

@@ -1,0 +1,54 @@
+.scene-practice .question {
+  white-space: pre-line;
+  font-variant-numeric: tabular-nums;
+}
+.practice output,
+.practice .answer {
+  display: block;
+  margin: 0 0 12px;
+  color: #ffda63;
+  font-size: clamp(23px, 3vw, 32px);
+  font-weight: 800;
+}
+.practice .digits,
+.practice .choices {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.practice .digits {
+  grid-template-columns: repeat(3, 1fr);
+}
+.practice button:not(.primary) {
+  color: #123e50;
+  min-height: 54px;
+  margin: 0;
+}
+.practice .digits button {
+  font-size: 24px;
+}
+.practice > button:not(.primary) {
+  margin: 6px 4px;
+  font-size: 16px;
+}
+.practice button:disabled {
+  opacity: 0.65;
+}
+.practice .digits button:last-child {
+  grid-column: span 2;
+}
+.practice summary {
+  cursor: pointer;
+  padding: 12px;
+}
+dialog select {
+  width: 100%;
+  min-height: 48px;
+  font: inherit;
+  color: inherit;
+}
+@media (min-width: 761px) and (max-aspect-ratio: 6 / 5) {
+  .practice .digits {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}

@@ -1,6 +1,8 @@
 import type { attempt } from '../../packages/mission-engine/arctic.ts'
+import type { Practice } from './practice.ts'
 export const initial = {
   scene: 'station' as
+    | 'practice'
     | 'station'
     | 'badge'
     | 'deck'
@@ -10,6 +12,7 @@ export const initial = {
     | 'photo'
     | 'explain'
     | 'book',
+  practice: null as Practice | null,
   name: '',
   symbol: '★',
   round: 0,
