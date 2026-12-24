@@ -4,6 +4,8 @@ Die Mathelernapp begleitet tierbegeisterte Grundschulkinder auf einer Forschungs
 
 ## Missionen gestalten
 
+Plane zuerst [Biom und Ort](docs/WORLD.md). Jede [Tierexpedition](docs/EXPEDITIONS.md) folgt [genau einem Tier](docs/spec/decisions/BDR-003-biome-und-expeditionen.accepted.md). Bei [Fabelwesen](docs/FABELWESEN.md) folgt jede Reise einem Wesen. Mache kenntlich, was erzählt wird und was das Kind prüfen kann.
+
 1. Gib dem Kind eine aktive Rolle in der Tiermedizin, im Rangerteam oder in der Tierforschung. Beginne mit einer konkreten Frage zu einem Tier in seinem Lebensraum.
 2. Wähle eine mathematische Fähigkeit, die das Kind zum Beantworten der Frage braucht. Stimme Zahlenraum, Rechenweg und Leselänge auf die Klassenstufe ab. Sprich das Kind direkt mit „du“ an.
 3. Gib bei Fehlern einen konkreten Hinweis zum nächsten Rechenschritt und ermögliche einen neuen Versuch. Würdige hilfreiche Strategien und Ausdauer.
@@ -11,9 +13,9 @@ Die Mathelernapp begleitet tierbegeisterte Grundschulkinder auf einer Forschungs
 
 ## Beispiel aus der Feldforschung
 
-„An einem Strand in Costa Rica beobachtest du 12 markierte Schildkrötennester. Heute hast du schon 7 kontrolliert. Wie viele musst du noch besuchen?“
+„Ist die Möwe mit dem Ring K7 zurück? Du hast 12 Fotos vom Strand. Davon hast du schon 7 geprüft. Wie viele fehlen noch?“
 
-Als Hilfe kann das Kind auf einer Karte die 7 besuchten Nester abhaken. Nach der Lösung leuchten die 5 übrigen Nester auf. Das Kind wählt das nächste Ziel.
+Als Hilfe kann das Kind die 7 geprüften Fotos abhaken. Nach der Lösung öffnet es die 5 übrigen Bilder. Auf einem davon kann es den Ring lesen.
 
 ## Forscherfragen
 

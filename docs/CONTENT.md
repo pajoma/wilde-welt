@@ -16,6 +16,12 @@
 
 Optional enthält das Lernziel unter `practice` eine Rechenart, die zulässigen Zahlenpaare und Texte mit den Platzhaltern `{a}`, `{b}` und `{result}`. Die [Inhaltsprüfung](../packages/content-schema/curriculum.ts) erzeugt daraus einzeln adressierbare Übungen. Keine freie Auswertung von Formeln aus JSON. Die [Lernlogik](../packages/learning-engine/practice.ts) rechnet lokal. Fragen und Auflösungen mit festen Zahlen bei jeder Änderung zusammen prüfen.
 
+## Entwürfe für die Weltreise
+
+Für eine [Tierexpedition](EXPEDITIONS.md) zusammen festhalten, wo die Szene spielt, welchem Tier das Kind folgt und wie es das Ergebnis nutzt. Bei einer Rückkehr ins Biom für ein anderes Tier beginnt eine eigene Expedition. Mehrere Aufnahmen allein belegen keine Identität.
+
+Für [Fabelwesen](FABELWESEN.md) die Quelle der jeweiligen Fassung, die erfundene Spielszene und das überprüfbare Ergebnis getrennt beschreiben. Bei Begegnungen mit Menschen vor Ort die Gemeinschaft und die Quelle benennen. Die Entwürfe ändern weder den JSON-Vertrag auf m1 noch gespeicherte Kennungen.
+
 ## Freigabe
 
 Jede Tierinformation braucht Aussage, Einheit, Bezug, Quelle und Prüfdatum. Messbereich, typischer Wert und Rekord getrennt erfassen. Erfundenen Beobachtungsdaten einen Spielkontext geben. Keine echten Größen dem Zahlenraum anpassen.

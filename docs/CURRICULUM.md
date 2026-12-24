@@ -45,6 +45,8 @@ Beim Ziel `divide` bearbeitet das Kind vier verschiedene Fragen. Die ersten beid
 | Prüfen     | 20 Bilder auf 5 Seiten mit je 4 Plätzen  | Das Kind prüft den Plan mit 5 · 4.                   |
 | Übertragen | 30 Nester auf 5 Teams verteilen          | Das Kind erklärt, warum jedes Team 6 Nester besucht. |
 
+Der [Entwurf für das Forschungsteam](CHARACTERS.md#eine-bucht-zwei-bedeutungen-der-vier) zeigt, wie die ersten beiden Fragen bei der Suche nach einer Möwe mit dem Ring K7 helfen könnten.
+
 Nach einem Fehler hilft eine Frage zum nächsten Schritt. Wer eine Lösung mit Hilfe findet, bekommt später eine neue Gelegenheit. Die 248 festen Fragen werden durch 5 522 berechnete Fälle für 48 Ziele ergänzt. Darunter sind alle Additionen mit beiden Summanden von 0 bis 10, die passenden Subtraktionen, das Einmaleins von 1 bis 10 und seine Umkehrungen. Bei den übrigen 14 Zielen, etwa dem Erkennen von Grundformen, gibt es je vier feste Spielarten und einen praktischen Auftrag. Die beiden verknüpften Arktisrunden sind separat gezählt.
 
 ## Was beobachtet werden muss

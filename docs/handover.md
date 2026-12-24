@@ -8,4 +8,6 @@ Die [Forscherfragen](CURRICULUM.md) laufen offline in drei Zehnerrunden je Lernw
 
 Die Browserprüfungen decken das Leseverständnis und die Bedienung auf echter Hardware nicht ab. Die Prioritäten für [R1](ROADMAP.md) nach dem Versuch prüfen.
 
+**Inhaltsentwurf** · Die [Weltkarte](WORLD.md) und [Tierliste](EXPEDITIONS.md) planen wiederholte Besuche mit einem Tier pro Expedition. In Südamerika kommt der Tapir vor dem Tukan. Die Art hinter „Fasari“ ist offen. Die [Suche nach K7](CHARACTERS.md#eine-bucht-zwei-bedeutungen-der-vier) ist ein Beispiel für die spätere Einbettung der Forscherfragen. [Fabelwesen](FABELWESEN.md) erhalten eigene Geschichten. Die Entwürfe sind noch nicht in der App.
+
 [Einrichtung und Feedback](../README.md) · [Abnahme und Lösungen](ARCTIC.md) · [Letzte Prüfung](developer-diary.md)

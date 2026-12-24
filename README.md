@@ -10,6 +10,8 @@ _Dein Abenteuer als Tierforscher_
 
 [Projektstand und nächste Schritte auf m1](docs/M1.md) · [Spielablauf und Abnahme](docs/ARCTIC.md)
 
+[Weltkarte und Biome](docs/WORLD.md) · [Geplante Expeditionen nach Erdteilen](docs/EXPEDITIONS.md) · [Fabelwesen und Menschen vor Ort](docs/FABELWESEN.md)
+
 Für den Offline-Test zuerst `pnpm build` und dann `pnpm exec vite preview apps/web` starten. Die angezeigte lokale Adresse einmal online öffnen und die Installation des Service Workers abwarten. Danach im selben Browser offline neu laden. Die Entwicklungsvorschau hat keinen Offline-Cache. Der Spielstand liegt in IndexedDB. „Expedition neu starten“ im Zahnrad-Menü setzt die Reise zurück. Ausweis, Einstellungen, bisherige Versuche und Entdeckung bleiben erhalten. Für einen leeren Spielstand die Websitedaten dieser lokalen Adresse löschen.
 
 [Übergabe](docs/handover.md) · [Entscheidungen](docs/spec/decisions/README.md) · [Entwicklungstagebuch](docs/developer-diary.md) · [Änderungen](CHANGELOG.md)

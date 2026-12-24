@@ -4,6 +4,8 @@
 
 - [BDR-001 · Rechnen im Forschungsauftrag](BDR-001-forschungsauftrag.accepted.md)
 - [BDR-002 · Drei Lernrunden mit je zehn Forscherfragen](BDR-002-lernrunden.accepted.md)
+- [BDR-003 · Ein Tier pro Expedition auf der Weltreise](BDR-003-biome-und-expeditionen.accepted.md)
+- [BDR-004 · Fabelwesen und Begegnungen auf der Weltreise](BDR-004-fabelwesen.accepted.md)
 
 ## Nutzung und Gestaltung
 
